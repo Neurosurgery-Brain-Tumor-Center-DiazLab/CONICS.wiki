@@ -19,10 +19,19 @@ In a first step we load the two matrices:
 suva_meta = as.matrix(read.table("cell_type_assignment_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
 
   ```
-The expression matrix hold the expression of 23,686 genes in 4,347 cells. 
+The expression matrix holds the expression of 23,686 genes in 4,347 cells. 
   ```
 > dim(suva_oligo)
 [1] 23686  4347
   ```
+Each row of the matrix is identified by a gene name in HUGO format, each column has a unique cell identifier (here shown for the first 5 genes and cells):
 
-
+  ```
+> a[1:5,1:5]
+         MGH36_P6_A12 MGH36_P6_H09 MGH53_P4_G04 MGH36_P10_G12 MGH53_P2_H12
+A1BG           0.0000        0.000       0.0000        0.0000      0.00000
+A1BG-AS1       0.0000        0.000       0.0000        0.0000      0.00000
+A1CF           0.0000        0.000       0.0000        0.0000      0.02148
+A2M            5.7056        4.437       8.0276        5.6288      0.00000
+A2M-AS1        0.0000        0.000       4.5347        0.0000      0.00000
+```
