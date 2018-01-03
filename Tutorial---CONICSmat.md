@@ -35,3 +35,10 @@ A1CF           0.0000        0.000       0.0000        0.0000      0.02148
 A2M            5.7056        4.437       8.0276        5.6288      0.00000
 A2M-AS1        0.0000        0.000       4.5347        0.0000      0.00000
 ```
+The metadata matrix has a cell type assignment for each cell in its rows and one additional identification row:
+ ```
+dim(suva_oligo)
+[1] 4347    2
+```
+
+
