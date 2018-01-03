@@ -71,6 +71,9 @@ We can now remove the first row of the meta table and check that all cells in th
 [1] 4347
 ```
 All 4,347 cells have a predicted cell type. In addition, we would like to infer a vector that holds the information from which patient the cells were derived from:
+ ```
+> patients=unlist(strsplit(rownames(suva_meta),"_",fixed=TRUE))[seq(1,(3*nrow(suva_meta))-1,3)]
+> unique(patients)
+[1] "MGH36" "MGH53" "MGH54" "MGH60" "97"    "MGH97" "93"    "MGH93"
 
-patients=unlist(strsplit(rownames(celltypes),"_",fixed=TRUE))[seq(1,(3*nrow(celltypes))-1,3)]
-
+```
