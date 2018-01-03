@@ -27,7 +27,7 @@ The expression matrix holds the expression of 23,686 genes in 4,347 cells.
 Each row of the matrix is identified by a gene name in HUGO format, each column has a unique cell identifier (here shown for the first 5 genes and cells):
 
   ```
-> a[1:5,1:5]
+> suva_oligo[1:5,1:5]
          MGH36_P6_A12 MGH36_P6_H09 MGH53_P4_G04 MGH36_P10_G12 MGH53_P2_H12
 A1BG           0.0000        0.000       0.0000        0.0000      0.00000
 A1BG-AS1       0.0000        0.000       0.0000        0.0000      0.00000
@@ -37,8 +37,25 @@ A2M-AS1        0.0000        0.000       4.5347        0.0000      0.00000
 ```
 The metadata matrix has a cell type assignment for each cell in its rows and one additional identification row:
  ```
-dim(suva_oligo)
-[1] 4347    2
-```
+> dim(suva_oligo)
+[1] 4348    2
+
+>suva_meta [1:5,]
+                   CLUSTER                SUB-CLUSTER           
+TYPE          "group"                "group"               
+MGH36_P6_A12  "Microglia/Macrophage" "Microglia/Macrophage"
+MGH36_P6_H09  "Microglia/Macrophage" "Microglia/Macrophage"
+MGH53_P4_G04  "Microglia/Macrophage" "Microglia/Macrophage"
+MGH36_P10_G12 "Microglia/Macrophage" "Microglia/Macrophage"
+
+>suva_meta [1000:1005,]
+CLUSTER     SUB-CLUSTER
+MGH53_P5_C06 "malignant" "malignant"
+MGH53_P5_C07 "malignant" "malignant"
+MGH53_P5_C08 "malignant" "malignant"
+MGH53_P5_C09 "malignant" "malignant"
+MGH53_P5_C10 "malignant" "malignant"
+MGH53_P5_C11 "malignant" "malignant"
+ ```
 
 
