@@ -4,30 +4,36 @@ CONICSmat (**CO**py-**N**umber analysis **I**n single-**C**ell RNA-**S**equencin
  infer large-scale copy number variations (CNVs) from single-cell RNA-seq data. To achieve this, CONICSmat infers a two component gaussian mixture model across all single cells based on the average gene expression of genes in a certain region, for example all genes from chromosome 10. Cells with a deletion of the region will show an on average lower expression from the region than cells without the deletion. The posterior probabilities for each cell belonging to one of the components can then be used to construct a heatmap that visualizes the copy number status of each cell. It is important to note that CONICSmat can be run without a definitive normal control, so single cell RNA-seq of paired non-malignant tissue is not needed.
 
 ### Sample dataset: Download & format
-This tutorial is run on a real dataset to illustrate the results obtained at each step. Feel free to use your own dataset instead.
+
+CONICSmat can be run with at least one and up to three different input files: 
+1) Mandatory: A genes X cells matrix of log2(CPM/10+1) normalized expression counts. 
+2) Optional: A list of regions that have evidence for genomic copy number alterations, for example derived from exome-seq
+3) Optional: A table with a predicted cell type for each cell. Typically, these predictions are made based on marker gene expression subsequent to clustering in a dimensionality-reduced space. The [Seurat](http://satijalab.org/seurat/) R package provides a multitude of elegant functions for this initial, marker-based cell type prediction. 
 
 As example, we will use a dataset containing 4,347 cells from adult oligodendrogliomas.
 
 > Tirosh, I., et al. (2016). Single-cell RNA-seq supports a developmental hierarchy in human oligodendroglioma
 > . Nature 539, 309–313 (10 November 2016). doi: doi:10.1038/nature20123
 
-The expression matrix can be downloaded from the broad single cell portal (https://portals.broadinstitute.org/single_cell/study/oligodendroglioma-intra-tumor-heterogeneity). The expression is provided as log2(CPM/10+1) in the file "OG_processed_data_portal.txt". Furthermore, the cell-type classification of he authors is available  in the file "cell_type_assignment_portal.txt". 
+The expression matrix can be downloaded from the broad single cell portal [here](https://portals.broadinstitute.org/single_cell/study/oligodendroglioma-intra-tumor-heterogeneity).
+
+The expression is provided as log2(CPM/10+1) in the file "OG_processed_data_portal.txt". Furthermore, the cell-type classification of he authors is available  in the file "cell_type_assignment_portal.txt". 
 
 In a first step we load the two matrices:
   ```
-  suva_oligo = as.matrix(read.table("OG_processed_data_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
+  suva_expr = as.matrix(read.table("OG_processed_data_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
 suva_meta = as.matrix(read.table("cell_type_assignment_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
 
   ```
 The expression matrix holds the expression of 23,686 genes in 4,347 cells. 
   ```
-> dim(suva_oligo)
+> dim(suva_expr)
 [1] 23686  4347
   ```
 Each row of the matrix is identified by a gene name in HUGO format, each column has a unique cell identifier (here shown for the first 5 genes and cells):
 
   ```
-> suva_oligo[1:5,1:5]
+> suva_expr[1:5,1:5]
          MGH36_P6_A12 MGH36_P6_H09 MGH53_P4_G04 MGH36_P10_G12 MGH53_P2_H12
 A1BG           0.0000        0.000       0.0000        0.0000      0.00000
 A1BG-AS1       0.0000        0.000       0.0000        0.0000      0.00000
@@ -37,10 +43,10 @@ A2M-AS1        0.0000        0.000       4.5347        0.0000      0.00000
 ```
 The metadata matrix has a cell type assignment for each cell in its rows and one additional identification row:
  ```
-> dim(suva_oligo)
+> dim(suva_expr)
 [1] 4348    2
 
->suva_meta [1:5,]
+> suva_meta [1:5,]
                    CLUSTER                SUB-CLUSTER           
 TYPE          "group"                "group"               
 MGH36_P6_A12  "Microglia/Macrophage" "Microglia/Macrophage"
@@ -48,7 +54,7 @@ MGH36_P6_H09  "Microglia/Macrophage" "Microglia/Macrophage"
 MGH53_P4_G04  "Microglia/Macrophage" "Microglia/Macrophage"
 MGH36_P10_G12 "Microglia/Macrophage" "Microglia/Macrophage"
 
->suva_meta [1000:1005,]
+> suva_meta [1000:1005,]
 CLUSTER     SUB-CLUSTER
 MGH53_P5_C06 "malignant" "malignant"
 MGH53_P5_C07 "malignant" "malignant"
@@ -57,5 +63,14 @@ MGH53_P5_C09 "malignant" "malignant"
 MGH53_P5_C10 "malignant" "malignant"
 MGH53_P5_C11 "malignant" "malignant"
  ```
+We can now remove the first row of the meta table and check that all cells in the expression matrix have a cell type assignment by calculating the intersection of the row names of the metadata matrix and the column names of the expression matrix:
 
+ ```
+> suva_meta = suva_meta[2:nrow(suva_meta),]
+> length(intersect(rownames(suva_meta),colnames(suva_expr)))
+[1] 4347
+```
+All 4,347 cells have a predicted cell type. In addition, we would like to infer a vector that holds the information from which patient the cells were derived from:
+
+patients=unlist(strsplit(rownames(celltypes),"_",fixed=TRUE))[seq(1,(3*nrow(celltypes))-1,3)]
 
