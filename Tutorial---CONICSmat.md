@@ -13,12 +13,16 @@ As example, we will use a dataset containing 4,347 cells from adult oligodendrog
 
 The expression matrix can be downloaded from the broad single cell portal (https://portals.broadinstitute.org/single_cell/study/oligodendroglioma-intra-tumor-heterogeneity). The expression is provided as log2(CPM/10+1) in the file "OG_processed_data_portal.txt". Furthermore, the cell-type classification of he authors is available  in the file "cell_type_assignment_portal.txt". 
 
-These matrices can be loaded with the function _loadOligoMat()_ and loadOligoCellTypes()_:
+In a first step we load the two matrices:
   ```
-  
+  suva_oligo = as.matrix(read.table("OG_processed_data_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
+suva_meta = as.matrix(read.table("cell_type_assignment_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
 
   ```
-
-
+The expression matrix hold the expression of 23,686 genes in 4,347 cells. 
+  ```
+> dim(suva_oligo)
+[1] 23686  4347
+  ```
 
 
