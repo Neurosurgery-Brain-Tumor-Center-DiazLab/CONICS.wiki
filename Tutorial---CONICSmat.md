@@ -10,7 +10,7 @@ CONICSmat can be run with at least one and up to three different input files:
 2) Optional: A list of regions that have evidence for genomic copy number alterations, for example derived from exome-seq
 3) Optional: A table with a predicted cell type for each cell. Typically, these predictions are made based on marker gene expression subsequent to clustering in a dimensionality-reduced space. The [Seurat](http://satijalab.org/seurat/) R package provides a multitude of elegant functions for this initial, marker-based cell type prediction. 
 
-As example, we will use a dataset containing 4,347 cells from adult oligodendrogliomas.
+As example, we will use a dataset containing 4,347 cells from 6 adult oligodendroglioma patients.
 
 > Tirosh, I., et al. (2016). Single-cell RNA-seq supports a developmental hierarchy in human oligodendroglioma
 > . Nature 539, 309–313 (10 November 2016). doi: doi:10.1038/nature20123
@@ -77,3 +77,14 @@ All 4,347 cells have a predicted cell type. In addition, we would like to infer 
 [1] "MGH36" "MGH53" "MGH54" "MGH60" "97"    "MGH97" "93"    "MGH93"
 
 ```
+To correct assign the cells starting with 97 and 93 to the right patients, we correct their patient label
+ ```
+patients[which(patients=="93")]="MGH93"
+patients[which(patients=="97")]="MGH97"
+```
+Last, we load a matrix containing the coordinates of the human chromosome arms, which can be found [here](https://github.com/diazlab/CONICS/):
+ ```
+regions=read.table("chromosome_arm_positions_grch38.txt",sep="\t",row.names = 1,header = T)
+```
+
+
