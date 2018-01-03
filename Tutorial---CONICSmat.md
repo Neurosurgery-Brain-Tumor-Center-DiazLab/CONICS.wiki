@@ -1,0 +1,24 @@
+## Tutorial - Using CONCISmat to infer CNVs from a genes X cells matrix. 
+
+CONICSmat (**CO**py-**N**umber analysis **I**n single-**C**ell RNA-**S**equencing from an expression **mat**rix ) is a tool to 
+ infer large-scale copy number variations (CNVs) from single-cell RNA-seq data. To achieve this, CONICSmat infers a two component gaussian mixture model across all single cells based on the average gene expression of genes in a certain region, for example all genes from chromosome 10. Cells with a deletion of the region will show an on average lower expression from the region than cells without the deletion. The posterior probabilities for each cell belonging to one of the components can then be used to construct a heatmap that visualizes the copy number status of each cell. It is important to note that CONICSmat can be run without a definitive normal control, so single cell RNA-seq of paired non-malignant tissue is not needed.
+
+### Sample dataset: Download & format
+This tutorial is run on a real dataset to illustrate the results obtained at each step. Feel free to use your own dataset instead.
+
+As example, we will use a dataset containing 4,347 cells from adult oligodendrogliomas.
+
+> Tirosh, I., et al. (2016). Single-cell RNA-seq supports a developmental hierarchy in human oligodendroglioma
+> . Nature 539, 309–313 (10 November 2016). doi: doi:10.1038/nature20123
+
+The expression matrix can be downloaded from the broad single cell portal (https://portals.broadinstitute.org/single_cell/study/oligodendroglioma-intra-tumor-heterogeneity). The expression is provided as log2(CPM/10+1) in the file "OG_processed_data_portal.txt". Furthermore, the cell-type classification of he authors is available  in the file "cell_type_assignment_portal.txt". 
+
+These matrices can be loaded with the function _loadOligoMat()_ and loadOligoCellTypes()_:
+  ```
+  
+
+  ```
+
+
+
+
