@@ -84,7 +84,16 @@ patients[which(patients=="97")]="MGH97"
 ```
 Last, we load a matrix containing the coordinates of the human chromosome arms, which can be found [here](https://github.com/diazlab/CONICS/):
  ```
-regions=read.table("chromosome_arm_positions_grch38.txt",sep="\t",row.names = 1,header = T)
+> regions=read.table("chromosome_arm_positions_grch38.txt",sep="\t",row.names = 1,header = T)
+> head(regions,n=5)
+   Chrom     Start       End    Length
+1p     1         0 122026459 122026459
+1q     1 124932724 248956422 124023698
+2p     2         0  92188145  92188145
+2q     2  94090557 242193529 148102972
+3p     3         0  90772458  90772458
 ```
+This matrix contains the chromosomal coordinates of all chromosome arms on autosomes. If no information on chromosomal alterations based on DNA sequencing (e.g. exome-seq) is available, this file can be used to test for chromosome arm-scale copy number alterations. If exome-seq is available, this file should be replaced with a file holding large-scale CNVs. 
+
 
 
