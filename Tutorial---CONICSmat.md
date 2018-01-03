@@ -21,8 +21,9 @@ The expression is provided as log2(CPM/10+1) in the file "OG_processed_data_port
 
 In a first step we load the two matrices:
   ```
-  suva_expr = as.matrix(read.table("OG_processed_data_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
-suva_meta = as.matrix(read.table("cell_type_assignment_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
+> suva_expr = as.matrix(read.table("OG_processed_data_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
+> suva_expr [which(is.na(suva_expr ))]=0
+> suva_meta = as.matrix(read.table("cell_type_assignment_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
 
   ```
 The expression matrix holds the expression of 23,686 genes in 4,347 cells. 
@@ -77,7 +78,7 @@ All 4,347 cells have a predicted cell type. In addition, we would like to infer 
 [1] "MGH36" "MGH53" "MGH54" "MGH60" "97"    "MGH97" "93"    "MGH93"
 
 ```
-To correct assign the cells starting with 97 and 93 to the right patients, we correct their patient label
+To correct the assignment of cells starting with 97 and 93 to the right patients, we modify their patient label
  ```
 patients[which(patients=="93")]="MGH93"
 patients[which(patients=="97")]="MGH97"
@@ -95,5 +96,15 @@ Last, we load a matrix containing the coordinates of the human chromosome arms, 
 ```
 This matrix contains the chromosomal coordinates of all chromosome arms on autosomes. If no information on chromosomal alterations based on DNA sequencing (e.g. exome-seq) is available, this file can be used to test for chromosome arm-scale copy number alterations. If exome-seq is available, this file should be replaced with a file holding large-scale CNVs. 
 
+### Sample dataset: Processing
+
+The first step of data processing is to obtain the chromosomal positions of genes in the expression matrix.
+ ```
+> gene_pos=getGenePositions(rownames(suva_expr))
+```
+Subsequently, we can filter uniformative genes. These are genes which are expressed in only very few cells (default >5 cells). 
+ ```
+> suva_expr=filterMatrix(suva_expr,gene_pos[,"hgnc_symbol"],minCells=5)
+```
 
 
