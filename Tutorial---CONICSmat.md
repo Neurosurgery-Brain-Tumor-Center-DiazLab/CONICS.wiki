@@ -82,7 +82,7 @@ To correct the assignment of cells starting with 97 and 93 to the right patients
  ```
 patients[which(patients=="93")]="MGH93"
 patients[which(patients=="97")]="MGH97"
-```
+``` 
 Last, we load a matrix containing the coordinates of the human chromosome arms, which can be found [here](https://github.com/diazlab/CONICS/):
  ```
 > regions=read.table("chromosome_arm_positions_grch38.txt",sep="\t",row.names = 1,header = T)
@@ -105,6 +105,10 @@ The first step of data processing is to obtain the chromosomal positions of gene
 Subsequently, we can filter uniformative genes. These are genes which are expressed in only very few cells (default >5 cells). 
  ```
 > suva_expr=filterMatrix(suva_expr,gene_pos[,"hgnc_symbol"],minCells=5)
+```
+Now, we calculate a normalization factor for each cell. Because the average gene expression in each cell depends on the number of expressed genes (the more genes expressed in one cell, the less reads are "available" per gene), the normalization factor centers the gene expression in each cell around the mean. 
+ ```
+> normFactor=calcNormFactors(suva_expr)
 ```
 
 
