@@ -17,7 +17,7 @@ library(pheatmap)
 CONICSmat can be run with at least one and up to three different input files: 
 1) Mandatory: A genes X cells matrix of log2(CPM/10+1) normalized expression counts. 
 2) Optional: A list of regions that have evidence for genomic copy number alterations, for example derived from exome-seq
-3) Optional: A table with a predicted cell type for each cell. Typically, these predictions are made based on marker gene expression subsequent to clustering in a dimensionality-reduced space. The [Seurat](http://satijalab.org/seurat/) R package provides a multitude of elegant functions for this initial, marker-based cell type prediction. 
+3) Optional: A table with a predicted cell type for each cell. Typically, these predictions are made based on marker gene expression subsequent to clustering in a dimensionality-reduced space. The [Seurat](http://satijalab.org/seurat/) R package provides a multitude of elegant functions for this initial, marker-based cell type prediction. We highly recommend to first predict the celltypes based on transcriptomics. Tumor biopsies will in general contain some normal "contamination". These normal cells can be useful in CNV detection. 
 
 As example, we will use a dataset containing 4,347 cells from 6 adult oligodendroglioma patients.
 
