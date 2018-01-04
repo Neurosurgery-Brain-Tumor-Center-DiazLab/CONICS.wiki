@@ -128,5 +128,5 @@ The next step is to fit the Gaussian Mixture model for each of the regions in th
 ```
 The result is saved as a pdf file as given by the last argument of the function. For each region four plots are being displayed, here as an example for chromosome 1p (deletion of 1p/19q is a hallmark of oligodendrogioma). 
 
-
+![](https://github.com/diazlab/CONICS/blob/master/images/1p_result.jpg)
 
