@@ -119,7 +119,7 @@ Now, we calculate a normalization factor for each cell. Because the average gene
  ```
 > normFactor=calcNormFactors(suva_expr)
 ```
-The next step is to fit the Gaussian Mixture model for each of the regions in the regions table. 
+The next step is to determine if the average gene expression any of the regions show a bimodal distribution across cells. First, the average expression in each cell is centered using the previously calculated normalization factor. Then, the z-score of the centered gene expression across all cells is calculated. Based on these z-scores, a Gaussian mixture model is calculated with the mixtools [mixtools](stat.psu.edu/~dsy109/mixtools-manual.pdf) package.
  ```
 > normal=c(which(suva_meta [,"CLUSTER"]=="Microglia/Macrophage" | suva_meta [,"CLUSTER"]=="Oligodendrocytes (non-malignant)"))
 > tumor=c(which(suva_meta [,"CLUSTER"]=="malignant"))
