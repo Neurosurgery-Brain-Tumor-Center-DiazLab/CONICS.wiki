@@ -124,7 +124,9 @@ The next step is to fit the Gaussian Mixture model for each of the regions in th
 > normal=c(which(suva_meta [,"CLUSTER"]=="Microglia/Macrophage" | suva_meta [,"CLUSTER"]=="Oligodendrocytes (non-malignant)"))
 > tumor=c(which(suva_meta [,"CLUSTER"]=="malignant"))
 > colo=rep("black",ncol(suva_expr));colo[tumor]="red"
-> l=plotAll(suva_expr,normFactor,regions,normal,tumor,gene_pos,colo,"SUVA_CNVs")
+> l=plotAll(suva_expr,normFactor,regions,normal,tumor,gene_pos,colo,"SUVA_CNVs.pdf")
 ```
+The result is saved as a pdf file as given by the last argument of the function. For each region four plots are being displayed, here as an example for chromosome 1p (deletion of 1p/19q is a hallmark of oligodendrogioma). 
+
 
 
