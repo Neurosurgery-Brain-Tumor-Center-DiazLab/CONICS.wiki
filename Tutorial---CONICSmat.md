@@ -4,6 +4,7 @@ CONICSmat (**CO**py-**N**umber analysis **I**n single-**C**ell RNA-**S**equencin
  infer large-scale copy number variations (CNVs) from single-cell RNA-seq data. To achieve this, CONICSmat infers a two component gaussian mixture model across all single cells based on the average gene expression of genes in a certain region, for example all genes from chromosome 10. Cells with a deletion of the region will show an on average lower expression from the region than cells without the deletion. The posterior probabilities for each cell belonging to one of the components can then be used to construct a heatmap that visualizes the copy number status of each cell. It is important to note that CONICSmat can be run without a definitive normal control, so _single cell RNA-seq of paired non-malignant tissue is not needed_.
 
 ### Loading the necessary libraries
+First, we load the packages used by CONICSmat. How to install them is described [here](https://github.com/diazlab/CONICS/blob/master/README.md)
  ```
 library(biomaRt)
 library(beanplot)
