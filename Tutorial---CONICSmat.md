@@ -133,6 +133,7 @@ _Output of the gaussian mixture model (GMM) fitting step. On the **top left**: I
 
 #Insert here: What if the user has no celltype prediction. Show figures. Also: Show a chromosome where there is no bimodal distribution. 
 
-Based on the 
+Based on the obtained posteriors for each region in each cell, we can generate a heatmap summarizing all regions.
+
 
 
