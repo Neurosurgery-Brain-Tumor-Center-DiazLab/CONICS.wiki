@@ -121,9 +121,9 @@ Now, we calculate a normalization factor for each cell. Because the average gene
 ```
 The next step is to fit the Gaussian Mixture model for each of the regions in the regions table. 
  ```
-normal=c(which(suva_meta [,"CLUSTER"]=="microglia/macrophage" | suva_meta [,"CLUSTER"]=="Oligodendrocytes (non-malignant)"))
-tumor=c(which(suva_meta [,"CLUSTER"]=="malignant"))
-colo=rep("black",ncol(suva_expr));colo[tumor]="red"
+> normal=c(which(suva_meta [,"CLUSTER"]=="Microglia/Macrophage" | suva_meta [,"CLUSTER"]=="Oligodendrocytes (non-malignant)"))
+> tumor=c(which(suva_meta [,"CLUSTER"]=="malignant"))
+> colo=rep("black",ncol(suva_expr));colo[tumor]="red"
 > l=plotAll(suva_expr,normFactor,regions,normal,tumor,gene_pos,colo,"SUVA_CNVs")
 ```
 
