@@ -1,8 +1,16 @@
 ## Tutorial - Using CONCISmat to infer CNVs from a genes X cells matrix. 
 
 CONICSmat (**CO**py-**N**umber analysis **I**n single-**C**ell RNA-**S**equencing from an expression **mat**rix ) is a tool to 
- infer large-scale copy number variations (CNVs) from single-cell RNA-seq data. To achieve this, CONICSmat infers a two component gaussian mixture model across all single cells based on the average gene expression of genes in a certain region, for example all genes from chromosome 10. Cells with a deletion of the region will show an on average lower expression from the region than cells without the deletion. The posterior probabilities for each cell belonging to one of the components can then be used to construct a heatmap that visualizes the copy number status of each cell. It is important to note that CONICSmat can be run without a definitive normal control, so single cell RNA-seq of paired non-malignant tissue is not needed.
+ infer large-scale copy number variations (CNVs) from single-cell RNA-seq data. To achieve this, CONICSmat infers a two component gaussian mixture model across all single cells based on the average gene expression of genes in a certain region, for example all genes from chromosome 10. Cells with a deletion of the region will show an on average lower expression from the region than cells without the deletion. The posterior probabilities for each cell belonging to one of the components can then be used to construct a heatmap that visualizes the copy number status of each cell. It is important to note that CONICSmat can be run without a definitive normal control, so _single cell RNA-seq of paired non-malignant tissue is not needed_.
 
+### Loading the necessary libraries
+ ```
+library(biomaRt)
+library(beanplot)
+library(mixtools)
+library(pheatmap)
+
+  ```
 ### Sample dataset: Download & format
 
 CONICSmat can be run with at least one and up to three different input files: 
@@ -44,7 +52,7 @@ A2M-AS1        0.0000        0.000       4.5347        0.0000      0.00000
 ```
 The metadata matrix has a cell type assignment for each cell in its rows and one additional identification row:
  ```
-> dim(suva_expr)
+> dim(suva_meta)
 [1] 4348    2
 
 > suva_meta [1:5,]
