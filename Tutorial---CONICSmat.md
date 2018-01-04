@@ -128,5 +128,5 @@ The next step is to determine if the average gene expression any of the regions 
 ```
 The result is saved as a pdf file as given by the last argument of the function. For each region four plots are being displayed, here as an example for chromosome 1p (deletion of 1p/19q is a hallmark of oligodendrogioma). 
 
-![](https://github.com/diazlab/CONICS/blob/master/images/1p_result.jpg)
-
+![](https://github.com/diazlab/CONICS/blob/master/images/1p_res.jpg)
+_Output of the gaussian mixture model (GMM) fitting step. On the **top left**: Individual Gaussian density components in the mixture distribution, each scaled by the estimated probability of a cell being drawn from that component distribution. **Top right**: The percentage of cells that have been classified as malignant or non-malignant by Suva et al. assigned to each of the components. Unique assignments are cells with a posterior probability <0.95 for one of the components. Ambiguous cells are cells that can not be assigned to any of the components. **Bottom left**: Violin plot of the expression z-scores of cells. **Bottom right**: Cells (dots) and their average expression z-score. Color indicates cell-type classification by Suva et al._
