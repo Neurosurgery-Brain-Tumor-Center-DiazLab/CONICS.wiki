@@ -104,6 +104,16 @@ We observe a clearly bimodal distribution, reflected by the well-separated densi
 
 We observe a unimodal distribution and the log likelihood of the two component gaussian mixture model is much lower than for chromosome 1p. Therefore, chromosome 1q might not be affected by copy number alterations. For convenience, a pdf with results for all arms can also be downloaded [here](https://github.com/diazlab/CONICS/blob/master/images/Tutorial1_CNVs.pdf). 
 
+Now, we can visualize the posterior probabilities of the mixture models for each region in a heatmap.
+
+ ```
+> plotHistogram(l,suva_expr,clusters=2,zscoreThreshold=4,patients)
+```
+
+![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_all.jpg) 
+
+
+
 To identify informative regions we visualize the log likelihood of the mixture model for each region (last page of the generated pdf file). 
 ![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
 
