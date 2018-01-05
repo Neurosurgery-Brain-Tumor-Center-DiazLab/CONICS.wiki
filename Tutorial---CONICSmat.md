@@ -51,16 +51,9 @@ A2M            5.7056        4.437       8.0276        5.6288      0.00000
 A2M-AS1        0.0000        0.000       4.5347        0.0000      0.00000
 ```
 
-We can now remove the first row of the meta table and check that all cells in the expression matrix have a cell type assignment by calculating the intersection of the row names of the metadata matrix and the column names of the expression matrix:
-
- ```
-> suva_meta = suva_meta[2:nrow(suva_meta),]
-> length(intersect(rownames(suva_meta),colnames(suva_expr)))
-[1] 4347
-```
 In addition, we would like to infer a vector that holds the information from which patient the cells were derived from:
  ```
-> patients=unlist(strsplit(rownames(suva_meta),"_",fixed=TRUE))[seq(1,(3*nrow(suva_meta))-1,3)]
+> patients=unlist(strsplit(colnames(suva_expr),"_",fixed=TRUE))[seq(1,(3*ncol(suva_expr))-1,3)]
 > unique(patients)
 [1] "MGH36" "MGH53" "MGH54" "MGH60" "97"    "MGH97" "93"    "MGH93"
 
