@@ -28,19 +28,18 @@ The expression matrix can be downloaded from the broad single cell portal [here]
 
 The expression is provided as log2(CPM/10+1) in the file "OG_processed_data_portal.txt". Furthermore, the cell-type classification of he authors is available  in the file "cell_type_assignment_portal.txt". 
 
-In a first step we load the two matrices:
+In a first step we load the expression matrix:
   ```
 > suva_expr = as.matrix(read.table("OG_processed_data_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
 > suva_expr [which(is.na(suva_expr ))]=0
-> suva_meta = as.matrix(read.table("cell_type_assignment_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
 
   ```
-The expression matrix holds the expression of 23,686 genes in 4,347 cells. 
+The matrix holds the expression of 23,686 genes in 4,347 cells. 
   ```
 > dim(suva_expr)
 [1] 23686  4347
   ```
-Each row of the matrix is identified by a gene name in HUGO format, each column has a unique cell identifier (here shown for the first 5 genes and cells):
+Each row of is identified by a gene name in HUGO format, each column has a unique cell identifier (here shown for the first 5 genes and cells):
 
   ```
 > suva_expr[1:5,1:5]
@@ -51,28 +50,7 @@ A1CF           0.0000        0.000       0.0000        0.0000      0.02148
 A2M            5.7056        4.437       8.0276        5.6288      0.00000
 A2M-AS1        0.0000        0.000       4.5347        0.0000      0.00000
 ```
-The metadata matrix has a cell type assignment for each cell in its rows and one additional identification row:
- ```
-> dim(suva_meta)
-[1] 4348    2
 
-> suva_meta [1:5,]
-                   CLUSTER                SUB-CLUSTER           
-TYPE          "group"                "group"               
-MGH36_P6_A12  "Microglia/Macrophage" "Microglia/Macrophage"
-MGH36_P6_H09  "Microglia/Macrophage" "Microglia/Macrophage"
-MGH53_P4_G04  "Microglia/Macrophage" "Microglia/Macrophage"
-MGH36_P10_G12 "Microglia/Macrophage" "Microglia/Macrophage"
-
-> suva_meta [1000:1005,]
-CLUSTER     SUB-CLUSTER
-MGH53_P5_C06 "malignant" "malignant"
-MGH53_P5_C07 "malignant" "malignant"
-MGH53_P5_C08 "malignant" "malignant"
-MGH53_P5_C09 "malignant" "malignant"
-MGH53_P5_C10 "malignant" "malignant"
-MGH53_P5_C11 "malignant" "malignant"
- ```
 We can now remove the first row of the meta table and check that all cells in the expression matrix have a cell type assignment by calculating the intersection of the row names of the metadata matrix and the column names of the expression matrix:
 
  ```
@@ -80,7 +58,7 @@ We can now remove the first row of the meta table and check that all cells in th
 > length(intersect(rownames(suva_meta),colnames(suva_expr)))
 [1] 4347
 ```
-All 4,347 cells have a predicted cell type. In addition, we would like to infer a vector that holds the information from which patient the cells were derived from:
+In addition, we would like to infer a vector that holds the information from which patient the cells were derived from:
  ```
 > patients=unlist(strsplit(rownames(suva_meta),"_",fixed=TRUE))[seq(1,(3*nrow(suva_meta))-1,3)]
 > unique(patients)
@@ -92,7 +70,7 @@ To correct the assignment of cells starting with 97 and 93 to the right patients
 patients[which(patients=="93")]="MGH93"
 patients[which(patients=="97")]="MGH97"
 ``` 
-Last, we load a matrix containing the coordinates of the human chromosome arms, which can be found [here](https://github.com/diazlab/CONICS/):
+Finally, we can download a matrix containing the coordinates of the human chromosome arms [here](https://github.com/diazlab/CONICS/):
  ```
 > regions=read.table("chromosome_arm_positions_grch38.txt",sep="\t",row.names = 1,header = T)
 > head(regions,n=5)
@@ -121,10 +99,7 @@ Now, we calculate a normalization factor for each cell. Because the average gene
 ```
 The next step is to determine if the average gene expression any of the regions show a bimodal distribution across cells. First, the average expression in each cell is centered using the previously calculated normalization factor. Then, the z-score of the centered gene expression across all cells is calculated. Based on these z-scores, a Gaussian mixture model is calculated with the mixtools [mixtools](stat.psu.edu/~dsy109/mixtools-manual.pdf) package.
  ```
-> normal=c(which(suva_meta [,"CLUSTER"]=="Microglia/Macrophage" | suva_meta [,"CLUSTER"]=="Oligodendrocytes (non-malignant)"))
-> tumor=c(which(suva_meta [,"CLUSTER"]=="malignant"))
-> colo=rep("black",ncol(suva_expr));colo[tumor]="red"
-> l=plotAll(suva_expr,normFactor,regions,normal,tumor,gene_pos,colo,"SUVA_CNVs.pdf")
+> l=plotAll(suva_expr,normFactor,regions,"SUVA_CNVs.pdf")
 ```
 The result is saved as a pdf file as given by the last argument of the function. For each region four plots are being displayed, here as an example for chromosome 1p (deletion of 1p/19q is a hallmark of oligodendrogioma). 
 
