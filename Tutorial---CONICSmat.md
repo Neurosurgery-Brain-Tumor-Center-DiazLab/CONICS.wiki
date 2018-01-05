@@ -99,12 +99,13 @@ The result is saved as a pdf file as given by the last argument of the function.
 ![](https://github.com/diazlab/CONICS/blob/master/images/1p.jpg)
 _Output of the gaussian mixture model (GMM) fitting step. On the **top left**: Individual Gaussian density components in the mixture distribution, each scaled by the estimated probability of a cell being drawn from that component distribution. The model log likelihood and the chromosomal region are given on top**Top right**: Cells (dots) and their average expression z-score. **Bottom left**: Distribution of posterior probabilities assigned to cells for component one. **Bottom right**: Distribution of posterior probabilities assigned to cells for component two._
 
-We observe a clearly bimodal distribution, reflected by the well-separated density components and posterior probabilities. Chromosome 1q on the other hand, shows a different result:
+We observe a clearly bimodal distribution, reflected by the well-separated density components and posterior probabilities. This suggests that there is cells with a chromosome 1p deletion, which is a hallmark of oligodendroglioma. Chromosome 1q on the other hand, shows a different result:
 ![](https://github.com/diazlab/CONICS/blob/master/images/1q.jpg)
 
-We observe a unimodal distribution and the log likelihood of the two component gaussian mixture model is much lower than for chromosome 1p. For convenience, a pdf with results for all arms can also be downloaded [here](https://github.com/diazlab/CONICS/blob/master/images/Tutorial1_CNVs.pdf). 
+We observe a unimodal distribution and the log likelihood of the two component gaussian mixture model is much lower than for chromosome 1p. Therefore, chromosome 1q might not be affected by copy number alterations. For convenience, a pdf with results for all arms can also be downloaded [here](https://github.com/diazlab/CONICS/blob/master/images/Tutorial1_CNVs.pdf). 
 
-To identify informative regions we visualize the log likelihood of the mixture model for each region. 
+To identify informative regions we visualize the log likelihood of the mixture model for each region (last page of the generated pdf file). 
+![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
 
 
 
