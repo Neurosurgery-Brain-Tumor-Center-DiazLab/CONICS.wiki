@@ -102,9 +102,12 @@ _Output of the gaussian mixture model (GMM) fitting step. On the **top left**: I
 We observe a clearly bimodal distribution, reflected by the well-separated density components and posterior probabilities. Chromosome 1q on the other hand, shows a different result:
 ![](https://github.com/diazlab/CONICS/blob/master/images/1q.jpg)
 
+We observe a unimodal distribution and the log likelihood of the two component gaussian mixture model is much lower than for chromosome 1p. For convenience, a pdf with results for all arms can also be downloaded [here](https://github.com/diazlab/CONICS/blob/master/images/Tutorial1_CNVs.pdf). 
+
+To identify informative regions we visualize the log likelihood of the mixture model for each region. 
 
 
-Based on the obtained posteriors for each region in each cell, we can generate a heatmap summarizing all regions.
+
 
 
 
