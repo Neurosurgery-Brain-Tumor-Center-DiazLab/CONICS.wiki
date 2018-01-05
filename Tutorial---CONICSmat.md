@@ -99,7 +99,10 @@ The result is saved as a pdf file as given by the last argument of the function.
 ![](https://github.com/diazlab/CONICS/blob/master/images/1p.jpg)
 _Output of the gaussian mixture model (GMM) fitting step. On the **top left**: Individual Gaussian density components in the mixture distribution, each scaled by the estimated probability of a cell being drawn from that component distribution. The model log likelihood and the chromosomal region are given on top**Top right**: Cells (dots) and their average expression z-score. **Bottom left**: Distribution of posterior probabilities assigned to cells for component one. **Bottom right**: Distribution of posterior probabilities assigned to cells for component two._
 
-#Insert here: What if the user has no celltype prediction. Show figures. Also: Show a chromosome where there is no bimodal distribution. 
+We observe a clearly bimodal distribution, reflected by the well-separated density components and posterior probabilities. Chromosome 1q on the other hand, shows a different result:
+![](https://github.com/diazlab/CONICS/blob/master/images/1q.jpg)
+
+
 
 Based on the obtained posteriors for each region in each cell, we can generate a heatmap summarizing all regions.
 
