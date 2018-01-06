@@ -104,17 +104,28 @@ We observe a clearly bimodal distribution, reflected by the well-separated densi
 
 We observe a unimodal distribution and the log likelihood of the two component gaussian mixture model is much lower than for chromosome 1p. Therefore, chromosome 1q might not be affected by copy number alterations. For convenience, a pdf with results for all arms can also be downloaded [here](https://github.com/diazlab/CONICS/blob/master/images/Tutorial1_CNVs.pdf). 
 
-Now, we can visualize the posterior probabilities of the mixture models for each region in a heatmap.
-
+Now, we can visualize a heatmap of the posterior probabilities of cells for component2 of each region. Here, component2 is defined as the component with the larger mean. Therefore cells with a higher expression at that locus will appear in red, cells with a lower expression in blue. Posterior probabilities are given as a row-wise z-score.
  ```
 > plotHistogram(l,suva_expr,clusters=2,zscoreThreshold=4,patients)
 ```
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_all.jpg) 
 
+The dendrogram cut was set to identify 2 clusters. Cluster 2 (right) is characterized by cells having higher expression form chromosomes 1p and 19q than all other cells. This indicates they might be non-malignant cells not harboring these founder mutations.
+
+To visualize if the CNV clusters are related to transcriptional signatures, we can generate a tSNE plot and visualize the  expression of marker genes as well as posterior probabilities. 
+
+ ```
+vg=detectVarGenes(suva_expr,500)
+ts=calculateTsne(suva_expr,vg)
+plotTsneGene(ts,suva_expr,c("MBP","CSF1R","ALDOC","OLIG1"))
+plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
+
+```
 
 
-To identify informative regions we visualize the log likelihood of the mixture model for each region (last page of the generated pdf file). 
+
+To filter uninformative, noisy regions we visualize the log likelihood of the mixture model for each region (last page of the generated pdf file). 
 ![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
 
 
