@@ -123,17 +123,16 @@ plotTsneGene(ts,suva_expr,c("MBP","CSF1R","ALDOC","OLIG1"))
 ```
 ![](https://github.com/diazlab/CONICS/blob/master/images/tsne_genes.jpg)
 
-
+The tSNE plot suggests that there is a subset of normal Oligodendrocytes (MBP+ cells), a subset of microglia (CSF1R+), astrocyte-like tumor cells (ASCL1+) and oligodendroctye-like tumor cells (OLIG1+). If we now crosslink this marker-based classification with our GMM-based CNV predictions (here chromosome 1q as an example) via the same Tsne, we obtain the follwoing result:
 
  ```
 plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
 ```
 ![](https://github.com/diazlab/CONICS/blob/master/images/tsne_chr1q.jpg)
 
+The two clusters, which are characterized by the expression of oligodendrocyte and astrocyte markers, respectively, are those cells which exhibit higher levels of expression from chromosome 1q. Notably, _CSF1R_ is encoded on chromosome 5q, _MBP _on chromosome 18q. 
 
-
-
-To filter uninformative, noisy regions we visualize the log likelihood of the mixture model for each region (last page of the generated pdf file). 
+To obtain a final classification into malignant and non-malignant cells, we first filter uninformative, noisy regions based on the log likelihood of the mixture model for each region (last page of the previously generated pdf file). 
 ![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
 
 
