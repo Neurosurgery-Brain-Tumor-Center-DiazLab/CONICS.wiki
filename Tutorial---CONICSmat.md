@@ -118,12 +118,16 @@ To visualize if the CNV clusters are related to transcriptional signatures, we c
  ```
 vg=detectVarGenes(suva_expr,500)
 ts=calculateTsne(suva_expr,vg)
-plotTsneGene(ts,suva_expr,c("MBP","CSF1R","ALDOC","OLIG1"))
 plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
 
 ```
 
+![](https://github.com/diazlab/CONICS/blob/master/images/tsne_chr1q.jpg)
 
+
+ ```
+plotTsneGene(ts,suva_expr,c("MBP","CSF1R","ALDOC","OLIG1"))
+```
 
 To filter uninformative, noisy regions we visualize the log likelihood of the mixture model for each region (last page of the generated pdf file). 
 ![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
