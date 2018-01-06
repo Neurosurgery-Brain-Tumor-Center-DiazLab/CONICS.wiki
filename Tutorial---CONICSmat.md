@@ -113,21 +113,25 @@ Now, we can visualize a heatmap of the posterior probabilities of cells for comp
 
 The dendrogram cut was set to identify 2 clusters. Cluster 2 (right) is characterized by cells having higher expression form chromosomes 1p and 19q than all other cells. This indicates they might be non-malignant cells not harboring these founder mutations.
 
-To visualize if the CNV clusters are related to transcriptional signatures, we can generate a tSNE plot and visualize the  expression of marker genes as well as posterior probabilities. 
+To visualize if the CNV clusters are related to transcriptional signatures, we can generate a tSNE plot and visualize the  expression of marker genes as well as posterior probabilities. The tSNE plot is based on the expression of the 500 most variable genes in the dataset, estimated via the _decomposeVar()_ function in the [scran](http://bioconductor.org/packages/release/bioc/html/scran.html) bioconductor package. Based on theses genes a dimensionality reduction is performed as implemented in the [Rtsne](https://cran.r-project.org/web/packages/Rtsne/index.html) package. The results are visualized as a 2D scatterplot. In this scatterplot, the expression of marker genes can be visualized.
 
  ```
 vg=detectVarGenes(suva_expr,500)
 ts=calculateTsne(suva_expr,vg)
-plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
+plotTsneGene(ts,suva_expr,c("MBP","CSF1R","ALDOC","OLIG1"))
 
 ```
+![](https://github.com/diazlab/CONICS/blob/master/images/tsne_genes.jpg)
 
-![](https://github.com/diazlab/CONICS/blob/master/images/tsne_chr1q.jpg)
 
 
  ```
-plotTsneGene(ts,suva_expr,c("MBP","CSF1R","ALDOC","OLIG1"))
+plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
 ```
+![](https://github.com/diazlab/CONICS/blob/master/images/tsne_chr1q.jpg)
+
+
+
 
 To filter uninformative, noisy regions we visualize the log likelihood of the mixture model for each region (last page of the generated pdf file). 
 ![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
