@@ -146,6 +146,9 @@ For these regions, we can now assign a p-value for the presence of a CNV in each
 altered_regions=
 pmat=calculatePvalues(suva_expr,altered_regions,gene_pos)
 pmat[1:5,1:5]
+bina=binarizeMat(pmat,0.1)
 ```
+The binarized matrix can be used subsequently to generate a pylogenetic tree as described [here](https://github.com/diazlab/CONICS#-phylogenetic-tree-contruction). Binary values are being obtained by thresholding the adjusted p-values. The threshold can be adjusted in the _binarizeMat_ function.
+
 
 
