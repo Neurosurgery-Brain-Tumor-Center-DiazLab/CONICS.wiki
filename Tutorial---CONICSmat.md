@@ -106,7 +106,7 @@ We observe a unimodal distribution and the log likelihood of the two component g
 
 Now, we can visualize a heatmap of the posterior probabilities of cells for component2 of each region. Here, component2 is defined as the component with the larger mean. Therefore cells with a higher expression at that locus will appear in red, cells with a lower expression in blue. Posterior probabilities are given as a row-wise z-score.
  ```
-> plotHistogram(l,suva_expr,clusters=2,zscoreThreshold=4,patients)
+> hi=plotHistogram(l,suva_expr,clusters=2,zscoreThreshold=4,patients)
 ```
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_all.jpg) 
@@ -132,6 +132,11 @@ plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
 
 Strikingly, the two clusters of putative non-malignant cells are those cells which exhibit higher levels of expression from chromosome 1q, suggesting they do not have a loss of this chromosome arm. Notably, _CSF1R_ is encoded on chromosome 5q, _MBP _on chromosome 18q, so the expression of these genes is not directly affected by chr1 alterations.
 
+Since these results support our previous assignments, we can now assign a label as malignant or non-malignant to each cell based on the previously shown heatmap. 
+ ```
+normal= which(hi==1)
+tumor=which(hi==2)
+```
 To obtain a final classification into malignant and non-malignant cells, we first filter uninformative, noisy regions based on the log-likelihood of the mixture model for each region (last page of the previously generated pdf file). 
 ![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
 
