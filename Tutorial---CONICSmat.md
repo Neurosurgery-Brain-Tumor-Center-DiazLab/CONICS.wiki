@@ -17,7 +17,7 @@ library(pheatmap)
 CONICSmat can be run with at least one and up to three different input files: 
 1) Mandatory: A genes X cells matrix of log2(CPM/10+1) normalized expression counts. 
 2) Optional: A list of regions that have evidence for genomic copy number alterations, for example derived from exome-seq
-3) Optional: A table with a predicted cell type for each cell. Typically, these predictions are made based on marker gene expression subsequent to clustering in a dimensionality-reduced space. The [Seurat](http://satijalab.org/seurat/) R package provides a multitude of elegant functions for this initial, marker-based cell type prediction. We highly recommend to first predict the celltypes based on transcriptomics. Tumor biopsies will in general contain some normal "contamination". These normal cells can be useful in CNV detection. 
+3) Optional: A table with a predicted cell type for each cell. Typically, these predictions are made based on marker gene expression subsequent to clustering in a dimensionality-reduced space. The [Seurat](http://satijalab.org/seurat/) R package provides a multitude of elegant functions for this initial, marker-based cell type prediction. We highly recommend to first predict the celltypes based on transcriptomics. Tumor biopsies will in general contain some normal "contamination". These normal cells can be useful in CNV detection. For users that don't want to install Seurat, CONICSmat also provides some functions to generate tSNE plots.
 
 As example, we will use a dataset containing 4,347 cells from 6 adult oligodendroglioma patients.
 
@@ -137,10 +137,10 @@ Since these results support our previous assignments, we can now assign a label 
 normal= which(hi==1)
 tumor=which(hi==2)
 ```
-To obtain a final classification into malignant and non-malignant cells, we first filter uninformative, noisy regions based on the log-likelihood of the mixture model for each region (last page of the previously generated pdf file). 
+To obtain a final matrix with classifications for each CNV in each cell, we first filter uninformative, noisy regions based on the log-likelihood of the mixture model for each region (last page of the previously generated pdf file). 
 ![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
 
-
+For these regions, we can now assign a p-value for the presence of a CNV in each tumor cell by testing if the average expression from the altered region significantly deviates from the null distribution, in this case the distribution of average expressions in normal cells. The calculated p-values can subsequently be adjusted for multiple testing using the Benjamini-Hochberg correction. 
 
 
 
