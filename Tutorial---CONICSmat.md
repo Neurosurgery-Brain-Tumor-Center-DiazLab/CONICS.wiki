@@ -144,7 +144,7 @@ For these regions we again generate a heatmap of posterior probabilities.
 Since these results support our previous assignments, we can now assign a label as malignant or non-malignant to each cell based on the previously shown heatmap. 
  ```
 normal= which(hi==1)
-tumor=which(hi==2)
+tumor=which(hi!=1)
 ```
 
 For these regions, we can now assign a p-value for the presence of a CNV in each tumor cell by testing if the average expression from the altered region significantly deviates from the null distribution, in this case the distribution of average expressions in normal cells. The calculated p-values can subsequently be adjusted for multiple testing using the Benjamini-Hochberg correction. 
