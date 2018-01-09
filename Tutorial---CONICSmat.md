@@ -142,6 +142,10 @@ To obtain a final matrix with classifications for each CNV in each cell, we firs
 
 For these regions, we can now assign a p-value for the presence of a CNV in each tumor cell by testing if the average expression from the altered region significantly deviates from the null distribution, in this case the distribution of average expressions in normal cells. The calculated p-values can subsequently be adjusted for multiple testing using the Benjamini-Hochberg correction. 
 
-
+ ```
+altered_regions=
+pmat=calculatePvalues(suva_expr,altered_regions,gene_pos)
+pmat[1:5,1:5]
+```
 
 
