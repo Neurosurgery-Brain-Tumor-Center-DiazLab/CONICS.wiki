@@ -146,15 +146,6 @@ Since these results support our previous assignments, we can now assign a label 
 normal= which(hi==1)
 tumor=which(hi!=1)
 ```
-
-For these regions, we can now assign a p-value for the presence of a CNV in each tumor cell by testing if the average expression from the altered region significantly deviates from the null distribution, in this case the distribution of average expressions in normal cells. The calculated p-values can subsequently be adjusted for multiple testing using the Benjamini-Hochberg correction. 
-
- ```
-altered_regions=
-pmat=calculatePvalues(suva_expr,altered_regions,gene_pos)
-pmat[1:5,1:5]
-bina=binarizeMat(pmat,0.1)
-```
 The binarized matrix can be used subsequently to generate a pylogenetic tree as described [here](https://github.com/diazlab/CONICS#-phylogenetic-tree-contruction). Binary values are being obtained by thresholding the adjusted p-values. The threshold can be adjusted in the _binarizeMat_ function.
 
 
