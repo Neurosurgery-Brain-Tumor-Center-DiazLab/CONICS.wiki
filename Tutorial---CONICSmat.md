@@ -132,13 +132,20 @@ plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
 
 Strikingly, the two clusters of putative non-malignant cells are those cells which exhibit higher levels of expression from chromosome 1q, suggesting they do not have a loss of this chromosome arm. Notably, _CSF1R_ is encoded on chromosome 5q, _MBP _on chromosome 18q, so the expression of these genes is not directly affected by chr1 alterations.
 
+To obtain a final assignmant as malignant or non-malignant cells, we first filter uninformative, noisy regions based on the log-likelihood of the mixture model for each region (last page of the previously generated pdf file). 
+![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
+
+For these regions we again generate a heatmap of posterior probabilities.
+ ```
+> hi=plotHistogram(l[,c('1p','19q','4p','4q','7p','7q','11p','11q','12p','12q')],suva_expr,clusters=4,zscoreThreshold=4,patients)
+```
+![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_filtered.jpg)
+
 Since these results support our previous assignments, we can now assign a label as malignant or non-malignant to each cell based on the previously shown heatmap. 
  ```
 normal= which(hi==1)
 tumor=which(hi==2)
 ```
-To obtain a final matrix with classifications for each CNV in each cell, we first filter uninformative, noisy regions based on the log-likelihood of the mixture model for each region (last page of the previously generated pdf file). 
-![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
 
 For these regions, we can now assign a p-value for the presence of a CNV in each tumor cell by testing if the average expression from the altered region significantly deviates from the null distribution, in this case the distribution of average expressions in normal cells. The calculated p-values can subsequently be adjusted for multiple testing using the Benjamini-Hochberg correction. 
 
