@@ -12,10 +12,11 @@ install.packages("pheatmap")
 source("https://bioconductor.org/biocLite.R")
 biocLite("biomaRt")
   ```
-And to install CONCICSmat
+And to install and load CONCICSmat
   ```
 install.packages("devtools")
 devtools::install_github("diazlab/CONICS/CONICSmat", dep = FALSE)
+library(CONICSmat)
   ```
 
 _Optional_: If the user wants to generate tSNE plots based on the transcriptomic data using CONICSmat:
@@ -23,12 +24,6 @@ _Optional_: If the user wants to generate tSNE plots based on the transcriptomic
 install.packages("Rtsne")
 install.packages("squash")
 biocLite("scran")
-  ```
-
-
-Now we can load the package
-  ```
-library(CONICSmat)
   ```
 
 ### Sample dataset: Download & format
