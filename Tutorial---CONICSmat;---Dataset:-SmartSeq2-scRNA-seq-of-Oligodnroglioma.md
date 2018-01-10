@@ -17,6 +17,12 @@ biocLite("biomaRt")
 biocLite("scran")
 
   ```
+And to install CONCICSmat
+  ```
+library(devtools)
+devtools::install_github("diazlab/CONICS/CONICSmat", dep = FALSE)
+  ```
+
 ### Sample dataset: Download & format
 
 CONICSmat can be run with at least one and up to three different input files: 
