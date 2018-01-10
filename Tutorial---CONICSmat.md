@@ -4,12 +4,17 @@ CONICSmat (**CO**py-**N**umber analysis **I**n single-**C**ell RNA-**S**equencin
  infer large-scale copy number variations (CNVs) from single-cell RNA-seq data. Typically, tumor biopsies consist of a mixture of neoplastic cells and non-neoplastic cells from the tumor micro-environment. While clustering of cells based on expression of highly variable genes may provide preliminary evidence for their identity, only the presence/absence of somatic mutations provides rigorous evidence. To provide information on the copy number status, CONICSmat infers a two component gaussian mixture model across all single cells based on the average gene expression of genes in a certain region, for example all genes from chromosome 10. Cells with a deletion of the region will show an on average lower expression from the region than cells without the deletion. The posterior probabilities for each cell belonging to one of the components can then be used to construct a heatmap that visualizes the copy number status of each cell. It is important to note that CONICSmat can be run without a definitive normal control, so _single cell RNA-seq of paired non-malignant tissue is not needed_. The inferred CNV profiles can be used to triage malignant and non-malignant cells, but also to infer mutational phylogenies of cancer cells.
 
 ### Loading the necessary libraries
-First, we load the packages used by CONICSmat. How to install them is described [here](https://github.com/diazlab/CONICS/blob/master/README.md)
+First we need to install the necessary libraries, as decribed [here](https://github.com/diazlab/CONICS/blob/master/README.md).
  ```
-library(biomaRt)
-library(beanplot)
-library(mixtools)
-library(pheatmap)
+install.packages("beanplot")
+install.packages("mixtools")
+install.packages("pheatmap")
+install.packages("devtools")
+install.packages("Rtsne")
+install.packages("squash")
+source("https://bioconductor.org/biocLite.R")
+biocLite("biomaRt")
+biocLite("scran")
 
   ```
 ### Sample dataset: Download & format
