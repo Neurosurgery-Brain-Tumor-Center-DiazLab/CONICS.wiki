@@ -141,12 +141,12 @@ For these regions we again generate a heatmap of posterior probabilities.
 ```
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_filtered.jpg)
 
-Since these results support our previous assignments, we can now assign a label as malignant or non-malignant to each cell based on the previously shown heatmap. 
+Since these results support our previous assignments, we can now assign a label as malignant or non-malignant to each cell based on the heatmap. 
  ```
 normal= which(hi==1)
 tumor=which(hi!=1)
 ```
-The binarized matrix can be used subsequently to generate a pylogenetic tree as described [here](https://github.com/diazlab/CONICS#-phylogenetic-tree-contruction). Binary values are being obtained by thresholding the adjusted p-values. The threshold can be adjusted in the _binarizeMat_ function.
+By thresholding on the posterior probabilities we can now write a binary matrix for the tumor cells, where 1 indicates the presence of a CNV and 0 the absence. Based on the average expression in the normal cells, we know if an alteration is either a copy number gain or a loss. The binarized matrix can be used subsequently to generate a pylogenetic tree as described [here](https://github.com/diazlab/CONICS#-phylogenetic-tree-contruction). Binary values are being obtained by thresholding the adjusted p-values. The threshold can be adjusted in the _binarizeMat_ function.
 
 
 
