@@ -19,8 +19,11 @@ biocLite("scran")
   ```
 And to install CONCICSmat
   ```
-library(devtools)
 devtools::install_github("diazlab/CONICS/CONICSmat", dep = FALSE)
+  ```
+Now we can load the package
+  ```
+library(CONICSmat)
   ```
 
 ### Sample dataset: Download & format
