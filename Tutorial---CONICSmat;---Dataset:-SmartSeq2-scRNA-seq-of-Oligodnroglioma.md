@@ -18,7 +18,7 @@ install.packages("devtools")
 devtools::install_github("diazlab/CONICS/CONICSmat", dep = FALSE)
   ```
 
-Optional: If the user wants to generate tSNE plots based on the transcriptomic data using CONICSmat:
+_Optional_: If the user wants to generate tSNE plots based on the transcriptomic data using CONICSmat:
   ```
 install.packages("Rtsne")
 install.packages("squash")
