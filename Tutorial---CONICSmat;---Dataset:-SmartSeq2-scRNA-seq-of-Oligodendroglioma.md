@@ -115,6 +115,7 @@ _Output of the gaussian mixture model (GMM) fitting step. On the **top left**: I
 
 We observe a clearly bimodal distribution, reflected by the well-separated density components and posterior probabilities. This suggests that there is cells with a chromosome 1p deletion. In case exome-seq is available, this information can easily be validated. Chromosome 1q on the other hand, shows a different result:
 ![](https://github.com/diazlab/CONICS/blob/master/images/1q.jpg)
+_Output as decribed above, for chromosome 1q._
 
 We observe a unimodal distribution and the log likelihood of the two component gaussian mixture model is much lower than for chromosome 1p. Therefore, chromosome 1q might not be affected by copy number alterations. For convenience, a pdf with results for all arms can also be downloaded [here](https://github.com/diazlab/CONICS/blob/master/images/Tutorial1_CNVs.pdf). 
 
@@ -124,6 +125,7 @@ Now, we can visualize a heatmap of the posterior probabilities of cells for comp
 ```
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_all.jpg) 
+_Heatmap of z-scored posterior probabilities for cells (columns) across regions (rows). Columns are clustered via hierarchical clustering using a euclidean distance measure. _
 
 The dendrogram cut was set to identify 2 clusters. Cluster 2 (right) is characterized by cells having higher expression form chromosomes 1p and 19q than all other cells. This indicates they might be non-malignant cells not harboring these founder mutations.
 
@@ -136,6 +138,7 @@ plotTsneGene(ts,suva_expr,c("MBP","CSF1R","ALDOC","OLIG1"))
 
 ```
 ![](https://github.com/diazlab/CONICS/blob/master/images/tsne_genes.jpg)
+_Tsne visualization of all cells from the Suva dataset utilizing the implementation in the [Rtsne](https://cran.r-project.org/web/packages/Rtsne/index.html) package. Cells are colored according to their expression of indicated marker genes (log2(CPM/10+1)._
 
 The tSNE plot suggests that there is a subset of normal Oligodendrocytes (MBP+ cells), a subset of microglia (CSF1R+), astrocyte-like tumor cells (ASCL1+) and oligodendroctye-like tumor cells (OLIG1+). But, OLIG1 and ASCL1 are also expressed in the MBP+ cluster, so another layer of information is needed to classify the cells into malignant and non-malignant.By crosslinking this marker-based classification with our GMM-based CNV predictions (here chromosome 1q as an example) via the same Tsne, we obtain the follwoing result:
 
@@ -143,6 +146,7 @@ The tSNE plot suggests that there is a subset of normal Oligodendrocytes (MBP+ c
 plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
 ```
 ![](https://github.com/diazlab/CONICS/blob/master/images/tsne_chr1q.jpg)
+_Tsne plot as shown before, now colored by posterior probability for component 1 of the gaussian mixture model fit on average expression per cell from chromosome 1p._
 
 Strikingly, the two clusters of putative non-malignant cells are those cells which exhibit higher levels of expression from chromosome 1q, suggesting they do not have a loss of this chromosome arm. Notably, _CSF1R_ is encoded on chromosome 5q, _MBP _on chromosome 18q, so the expression of these genes is not directly affected by chr1 alterations.
 
@@ -154,6 +158,7 @@ For these regions we again generate a heatmap of posterior probabilities.
 > hi=plotHistogram(l[,c('1p','19q','4p','4q','7p','7q','11p','11q','12p','12q')],suva_expr,clusters=4,zscoreThreshold=4,patients)
 ```
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_filtered.jpg)
+_Heatmap as described before, filtered for a specific set of regions, chosen by thresholding the log likelihood of the mixture model fit (log likelihood > -6000)._
 
 Since these results support our previous assignments, we can now assign a label as malignant or non-malignant to each cell based on the heatmap. 
  ```
