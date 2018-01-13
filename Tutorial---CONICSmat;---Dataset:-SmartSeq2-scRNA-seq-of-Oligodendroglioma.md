@@ -145,8 +145,6 @@ The tSNE plot suggests that there is a subset of normal Oligodendrocytes (MBP+ c
  ```
 plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
 ```
-_Barplot of the log likelihoods of the mixture model fits for each chromosomal region, sorted from smallest to largest._
-
 ![](https://github.com/diazlab/CONICS/blob/master/images/tsne_chr1q.jpg)
 _Tsne plot as shown before, now colored by posterior probability for component 1 of the gaussian mixture model fit on average expression per cell from chromosome 1p._
 
@@ -154,6 +152,8 @@ Strikingly, the two clusters of putative non-malignant cells are those cells whi
 
 To obtain a final assignmant as malignant or non-malignant cells, we first filter uninformative, noisy regions based on the log-likelihood of the mixture model for each region (last page of the previously generated pdf file). 
 ![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
+_Barplot of the log likelihoods of the mixture model fits for each chromosomal region, sorted from smallest to largest._
+
 
 For these regions we again generate a heatmap of posterior probabilities.
  ```
