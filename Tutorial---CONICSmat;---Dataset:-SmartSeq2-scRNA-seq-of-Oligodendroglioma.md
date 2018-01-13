@@ -125,7 +125,7 @@ Now, we can visualize a heatmap of the posterior probabilities of cells for comp
 ```
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_all.jpg) 
-_Heatmap of z-scored posterior probabilities for cells (columns) across regions (rows). Columns are clustered via hierarchical clustering using a euclidean distance measure. _
+_Heatmap of z-scored posterior probabilities for cells (columns) across regions (rows). Columns are clustered via hierarchical clustering using a euclidean distance measure._
 
 The dendrogram cut was set to identify 2 clusters. Cluster 2 (right) is characterized by cells having higher expression form chromosomes 1p and 19q than all other cells. This indicates they might be non-malignant cells not harboring these founder mutations.
 
