@@ -169,7 +169,9 @@ tumor=which(hi!=1)
 ```
 
 Now, we can plot the posterior probabilities again, but with statistics for normal and tumor cells:
+  ```
 redu=plotAll(suva_expr,normFactor,regions[c('1p','19q','4p','4q','7p','7q','11p','11q','12p','12q'),],gene_pos,"SUVA_CNVs_with_info.pdf",normal=normal,tumor=tumor)
+```
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/chr_1p_with_assignment.jpg)
 
