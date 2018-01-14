@@ -188,5 +188,5 @@ plotBinaryMat(bin_mat,patients,normal,tumor,patient="MGH97")
 Plotting the thresholded matrix for patient MGH97 reveals three groups of cells: Non-malignant cells without CNVs, one clone with 1p/19q loss, and one clone with 1p/19 loss, chr7 gain and chr4 loss. 
 The binarized matrix can be used subsequently to generate a pylogenetic tree as described [here](https://github.com/diazlab/CONICS#-phylogenetic-tree-contruction).
 
-
+Interestingly, the exome-sequencing of the tumor DNA and matched blood controls validates the presence of copy number alterations on chromosomes 1p/19, chr4 and chr7. This validates the robustness of our approach. We identified the regions altered by copy number even without the use of the information from exome-sequencing. If exome sequencing is available, we recommend to focus the analysis on regions predicted to be affected by copy number alterations, and check chromosomes without CNVs detected in exome-seq to serve as control regions.
 
