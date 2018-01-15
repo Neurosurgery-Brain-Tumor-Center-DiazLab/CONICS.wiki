@@ -209,5 +209,5 @@ Alternatively, we can also generate a pdf file containing plots for all regions.
 plotAllChromosomes (suva_expr,normal,tumor,101,gene_pos,patients,"MGH36","MGH36",regions)
 
 ```
-The approach shows clear differences in the normal/tumor ratio for chr1p/19q, 4, 7, 11, and 12 in MGH36. These are the regions which the authors also identify as altered by copy number in their manuscript.  We identified the large regions altered by copy number even without the use of the information from exome-sequencing. If exome sequencing is available, we recommend to focus the analysis on regions predicted to be affected by copy number alterations, and check chromosomes without CNVs detected in exome-seq to serve as control regions.
+The approach shows clear differences in the normal/tumor ratio for chr1p/19q, 4, 7, and 12 in MGH36. These are the regions which the authors also identify as altered by copy number in their manuscript.  We identified the large regions altered by copy number even without the use of the information from exome-sequencing. If exome sequencing is available, we recommend to focus the analysis on regions predicted to be affected by copy number alterations, and check chromosomes without CNVs detected in exome-seq to serve as control regions.
 
