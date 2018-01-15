@@ -186,7 +186,7 @@ plotBinaryMat(bin_mat,patients,normal,tumor,patient="MGH97")
 
 
 Plotting the thresholded matrix for patient MGH97 reveals three groups of cells: Non-malignant cells without CNVs, one clone with 1p/19q loss, and one clone with 1p/19 loss, chr7 gain and chr4 loss. 
-The binarized matrix can be used subsequently to generate a pylogenetic tree as described [here](https://github.com/diazlab/CONICS#-phylogenetic-tree-contruction). Interestingly, the exome-sequencing of the tumor DNA and matched blood controls validates the presence of copy number alterations on chromosomes 1p/19, chr4 and chr7 in MGH97 (compare [figure1](https://www.nature.com/articles/nature20123/figures/1) of Tirosh et al).
+The binarized matrix can be used subsequently to generate a pylogenetic tree as described [here](https://github.com/diazlab/CONICS#-phylogenetic-tree-contruction). Interestingly, the exome-sequencing of the tumor DNA and matched blood controls validates the presence of copy number alterations on chromosomes 1p/19, chr4 and chr7 in MGH97 (compare [figure1](https://www.nature.com/articles/nature20123/figures/1) of Tirosh et al). This underlines the robustness of our approach. 
 
 To visualize the breakpoints for each chromosome (and these visualizations can be used to re-generate the figure above with non a more defined set of regions, not just focused on chromosome arms) we can execute the detectBreakPoints function.
 
@@ -203,5 +203,11 @@ detectBreakPoints (suva_expr,normal,tumor,windowsize=101,gene_pos=gene_pos,chr=1
 
 This approach pools all expression in normal cells and compares their ratio to the expression in tumor cells after smoothing the expression of genes in a sliding window of user-defined size (here 101). The ratios are median-centered prior to plotting, assuming that less than 50% of the genome are altered by CNVs. 
 
- This underlines the robustness of our approach. We identified the regions altered by copy number even without the use of the information from exome-sequencing. If exome sequencing is available, we recommend to focus the analysis on regions predicted to be affected by copy number alterations, and check chromosomes without CNVs detected in exome-seq to serve as control regions.
+Alternatively, we can also generate a pdf file containing plots for all regions.
+
+ ```
+plotAllChromosomes (suva_expr,normal,tumor,101,gene_pos,patients,"MGH36","MGH36",regions)
+
+```
+The approach shows clear differences in the normal/tumor ratio for chr1p/19q, 4, 7, 11, and 12 in MGH36. These are the regions which the authors also identify as altered by copy number in their manuscript.  We identified the large regions altered by copy number even without the use of the information from exome-sequencing. If exome sequencing is available, we recommend to focus the analysis on regions predicted to be affected by copy number alterations, and check chromosomes without CNVs detected in exome-seq to serve as control regions.
 
