@@ -104,7 +104,7 @@ Now, we calculate a normalization factor for each cell. Because the average gene
  ```
 > normFactor=calcNormFactors(suva_expr)
 ```
-The next step is to determine if the average gene expression any of the regions show a bimodal distribution across cells. First, the average expression in each cell is centered using the previously calculated normalization factor. Then, the z-score of the centered gene expression across all cells is calculated. Based on these z-scores, a Gaussian mixture model is calculated with the mixtools [mixtools](stat.psu.edu/~dsy109/mixtools-manual.pdf) package.
+The next step is to determine if the average gene expression any of the regions show a bimodal distribution across cells. First, the average expression in each cell is centered using the previously calculated normalization factor. Then, the z-score of the centered gene expression across all cells is calculated. Based on these z-scores, a Gaussian mixture model is calculated with the [mixtools](https://cran.r-project.org/web/packages/mixtools/index.html) package.
  ```
 > l=plotAll(suva_expr,normFactor,regions,gene_pos,"SUVA_CNVs.pdf")
 ```
