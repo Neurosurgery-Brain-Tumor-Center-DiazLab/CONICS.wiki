@@ -106,9 +106,9 @@ Now, we calculate a normalization factor for each cell. Because the average gene
 ```
 The next step is to determine if the average gene expression any of the regions show a bimodal distribution across cells. First, the average expression in each cell is centered using the previously calculated normalization factor. Then, the z-score of the centered gene expression across all cells is calculated. Based on these z-scores, a Gaussian mixture model is calculated with the [mixtools](https://cran.r-project.org/web/packages/mixtools/index.html) package.
  ```
-> l=plotAll(suva_expr,normFactor,regions,gene_pos,"SUVA_CNVs.pdf")
+> l=plotAll(suva_expr,normFactor,regions,gene_pos,"SUVA_CNVs")
 ```
-The result is saved as a pdf file as given by the last argument of the function. For each region four plots are being displayed, here as an example for chromosome 1p (deletion of 1p/19q is a hallmark of oligodendrogioma). 
+The result are visualized in a pdf file as given by the last argument of the function. In addition a matrix with the Bayesian Information Criterion (BIC) and the adjusted likelihood ratio test (LRT) adjusted p-values for each region is written. In the pdf for each region four plots are being displayed, here as an example for chromosome 1p (deletion of 1p/19q is a hallmark of oligodendrogioma). 
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/1p.jpg)
 _Output of the gaussian mixture model (GMM) fitting step. On the **top left**: Individual Gaussian density components in the mixture distribution, each scaled by the estimated probability of a cell being drawn from that component distribution. The model log likelihood and the chromosomal region are given on top**Top right**: Cells (dots) and their average expression z-score. **Bottom left**: Barplot of the Bayesian Information Criterion (BIC) for a one-component and a two-component mixture model. **Bottom right**: Distribution of posterior probabilities assigned to cells for component two._
@@ -117,7 +117,7 @@ We observe a clearly bimodal distribution, reflected by the well-separated densi
 ![](https://github.com/diazlab/CONICS/blob/master/images/1q.jpg)
 _Output as decribed above, for chromosome 1q._
 
-We observe a unimodal distribution and the log likelihood of the two component gaussian mixture model is much lower than for chromosome 1p. Also, we see that the Bayesian Information Criterion ([BIC](http://scikit-learn.org/stable/auto_examples/mixture/plot_gmm_selection.html)) is lower for the two component mixture model on chromosome 1p, but not on chromosome 1q. The BIC is one of the most standard measures to decide the numbe rof components for a mixture model and the model with the lowest BIC is preferred. Therefore, chromosome 1q might not be affected by copy number alterations. For convenience, a pdf with results for all arms can also be downloaded [here](https://github.com/diazlab/CONICS/blob/master/images/Tutorial1_CNVs.pdf). 
+We observe a unimodal distribution and the log likelihood of the two component gaussian mixture model is much lower than for chromosome 1p. Also, we see that the [BIC](http://scikit-learn.org/stable/auto_examples/mixture/plot_gmm_selection.html) is lower for the two component mixture model on chromosome 1p, but not on chromosome 1q. The BIC is one of the most standard measures to decide the number of components for a mixture model and the model with the lowest BIC is preferred. Therefore, chromosome 1q might not be affected by copy number alterations. This further manifests in the adjusted p-value of a LHR test comparing the log likelihoods of the one component to the likelihood of the two component model. For convenience, a pdf with results for all arms can also be downloaded [here](https://github.com/diazlab/CONICS/blob/master/images/Tutorial1_CNVs.pdf). 
 
 Now, we can visualize a heatmap of the posterior probabilities of cells for component2 of each region. Here, component2 is defined as the component with the larger mean. Therefore cells with a higher expression at that locus will appear in red, cells with a lower expression in blue. Posterior probabilities are given as a row-wise z-score.
  ```
