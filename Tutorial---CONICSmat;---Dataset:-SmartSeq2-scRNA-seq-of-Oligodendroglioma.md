@@ -174,10 +174,11 @@ tumor=which(hi!=1)
 
 Now, we can plot the posterior probabilities again, but with statistics for normal and tumor cells:
   ```
-redu=plotAll(suva_expr,normFactor,regions[c('1p','19q','4p','4q','7p','7q','11p','11q','12p','12q'),],gene_pos,"SUVA_CNVs_with_info.pdf",normal=normal,tumor=tumor)
+redu=plotAll(suva_expr,normFactor,regions[candRegions,],gene_pos,"SUVA_CNVs_with_info.pdf",normal=normal,tumor=tumor)
 ```
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/chr_1p_with_assignment.jpg)
+_Visualization of the GMM step with tumor/normal assignments. On the **top left**: Individual Gaussian density components in the mixture distribution, each scaled by the estimated probability of a cell being drawn from that component distribution. The model log likelihood and the chromosomal region are given on top**Top right**: Cells (dots) and their average expression z-score colored by their assigned class. **Bottom left**: Violin plot of the z-scored expression. **Bottom right**: Visualization of cells (dots) and their expression z-score. Color indicates the assigned class._
 
 By thresholding on the posterior probabilities we can next write a binary matrix for the tumor cells, where 1 indicates the presence of a CNV and 0 the absence. Based on the average expression in the normal cells, we know if an alteration is either a copy number gain or a loss. 
 
