@@ -150,17 +150,21 @@ _Tsne plot as shown before, now colored by posterior probability for component 1
 
 Strikingly, the two clusters of putative non-malignant cells are those cells which exhibit higher levels of expression from chromosome 1q, suggesting they do not have a loss of this chromosome arm. Notably, _CSF1R_ is encoded on chromosome 5q, _MBP _on chromosome 18q, so the expression of these genes is not directly affected by chr1 alterations.
 
-To obtain a final assignmant as malignant or non-malignant cells, we first filter uninformative, noisy regions based on the log-likelihood of the mixture model for each region (last page of the previously generated pdf file). 
-![](https://github.com/diazlab/CONICS/blob/master/images/log_likelihood.jpg)
-_Barplot of the log likelihoods of the mixture model fits for each chromosomal region, sorted from smallest to largest._
+To obtain a final assignmant as malignant or non-malignant cells, we first filter uninformative, noisy regions based on the results of the likelihood ratio test and the BIC for each region. 
 
+```
+lrbic=read.table("SUVA_CNVs_BIC_LR.txt",sep="\t",header=T,row.names=1,check.names=F)
+colnames(lrbic)
+candRegions=rownames(lrbic)[which(lrbic[,3]>200 & lrbic[,4]<0.01)]
+
+```
 
 For these regions we again generate a heatmap of posterior probabilities.
  ```
-> hi=plotHistogram(l[,c('1p','19q','4p','4q','7p','7q','11p','11q','12p','12q')],suva_expr,clusters=4,zscoreThreshold=4,patients)
+> hi=plotHistogram(l[,candRegions],suva_expr,clusters=4,zscoreThreshold=4,patients)
 ```
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_filtered.jpg)
-_Heatmap as described before, filtered for a specific set of regions, chosen by thresholding the log likelihood of the mixture model fit (log likelihood > -6000)._
+_Heatmap as described before, filtered for a specific set of regions based on significance of the LRT and diffence in BIC._
 
 Since these results support our previous assignments, we can now assign a label as malignant or non-malignant to each cell based on the heatmap. 
  ```
