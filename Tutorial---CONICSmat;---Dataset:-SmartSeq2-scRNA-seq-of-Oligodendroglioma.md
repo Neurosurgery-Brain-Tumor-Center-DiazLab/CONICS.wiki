@@ -190,8 +190,7 @@ plotBinaryMat(bin_mat,patients,normal,tumor,patient="MGH97")
 ![](https://github.com/diazlab/CONICS/blob/master/images/MGH97.jpg)
 _Heatmap as described before, now only for cells of MGH97 and after transforming the posterior probabilities to 0 or 1. 1 indicates the presence (black), 0 the absence (grey)of a CNV. White indicates that the posterior probability for component 1 was 0.2<p<0.8 and the presence of a CNV could not be called but also not rejected._
 
-Plotting the thresholded matrix for patient MGH97 reveals three groups of cells: Cells without CNVs, one clone with 1p/19q loss, and one clone with 1p/19 loss, chr7 gain and chr4 loss. 
-The binarized matrix can be used subsequently to generate a pylogenetic tree as described [here](https://github.com/diazlab/CONICS#-phylogenetic-tree-contruction). Interestingly, the exome-sequencing of the tumor DNA and matched blood controls validates the presence of copy number alterations on chromosomes 1p/19, chr4 and chr7 in MGH97 (compare [figure1](https://www.nature.com/articles/nature20123/figures/1) of Tirosh et al). This underlines the robustness of our approach. 
+Plotting the thresholded matrix for patient MGH97 reveals three groups of cells: Cells without CNVs, one clone with 1p/19q loss, and one clone with 1p/19 loss, chr7 gain and chr4 loss. Interestingly, the exome-sequencing of the tumor DNA and matched blood controls validates the presence of copy number alterations on chromosomes 1p/19, chr4 and chr7 in MGH97 (compare [figure1](https://www.nature.com/articles/nature20123/figures/1) of Tirosh et al). This underlines the robustness of our approach. 
 
 To visualize the breakpoints for each chromosome (and these visualizations can be used to re-generate the figure above with non a more defined set of regions, not just focused on chromosome arms) we can execute the detectBreakPoints function.
 
@@ -215,4 +214,20 @@ plotAllChromosomes (suva_expr,normal,tumor,101,gene_pos,patients,"MGH36","MGH36"
 
 ```
 The approach shows clear differences in the normal/tumor ratio for chr1p/19q, 4, 7, and 12 in MGH36. These are the regions which the authors also identify as altered by copy number in their manuscript.  We identified the large regions altered by copy number even without the use of the information from exome-sequencing. If exome sequencing is available, we recommend to focus the analysis on regions predicted to be affected by copy number alterations, and check chromosomes without CNVs detected in exome-seq to serve as control regions.
+
+To obtain a matrix of corrected p-values for each cell and each CNV, we identify the component representing the cell population without CNVs for each region. Subsequently, we utilize the estimated parameters (mean and standard deviation) of this component to calculate a p-value for each of the tumor cells. 
+
+ ```
+r=generatePvalMat(suva_expr,regions[candRegions,],normFactor,normal,tumor,gene_pos,threshold=0.8)
+binr=ifelse(r>0.1,0,1)
+boxplot(r)
+```
+The matrix r hold all adjusted p-values (Benjamini-Hochberg) for each cell and each CNV candidate region. The binarized matrix binr is a binarized version of r, where the presence of a CNV is thresholded on a adjusted p<0.1.
+
+![](https://github.com/diazlab/CONICS/blob/master/images/adj_p_distr.jpg)
+_Distribution of adjusted p-values for CNV presence in tumor cells for selected regions._
+
+We observe that of the two oligodendroglioma hallmarks and putative founder events (1p/19q deletion), the 1p deletion is detected in all cells at adj. p <0.05, and the 19q deletion is detected in almost all cells with a few exceptions. These could be false-negative calls, or the 1p deletion might precede the 19q deletion in the development of some tumors. 
+ 
+The binarized matrix can be used subsequently to generate a pylogenetic tree as described [here](https://github.com/diazlab/CONICS#-phylogenetic-tree-contruction).
 
