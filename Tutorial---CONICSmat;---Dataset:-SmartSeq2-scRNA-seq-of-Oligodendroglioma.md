@@ -77,7 +77,7 @@ To correct the assignment of cells starting with 97 and 93 to the right patients
 patients[which(patients=="93")]="MGH93"
 patients[which(patients=="97")]="MGH97"
 ``` 
-Finally, we can download a matrix containing the coordinates of the human chromosome arms [here](https://github.com/diazlab/CONICS/):
+Finally, we can download a matrix containing the coordinates of the human chromosome arms [here](https://github.com/diazlab/CONICS/blob/master/chromosome_arm_positions_grch38.txt):
  ```
 > regions=read.table("chromosome_arm_positions_grch38.txt",sep="\t",row.names = 1,header = T)
 > head(regions,n=5)
