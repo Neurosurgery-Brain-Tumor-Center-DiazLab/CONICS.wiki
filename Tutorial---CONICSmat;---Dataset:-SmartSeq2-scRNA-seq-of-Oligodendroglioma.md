@@ -166,7 +166,7 @@ For these regions we again generate a heatmap of posterior probabilities.
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_filtered.jpg)
 _Heatmap as described before, filtered for a specific set of regions based on significance of the LRT and diffence in BIC._
 
-Since these results support our previous assignments, we can now assign a label as malignant or non-malignant to each cell based on the heatmap. 
+Since these results support our previous assignments, we can now assign a label as malignant or non-malignant to each cell based on the clusters returned by the heatmap function. 
  ```
 normal= which(hi==1)
 tumor=which(hi!=1)
