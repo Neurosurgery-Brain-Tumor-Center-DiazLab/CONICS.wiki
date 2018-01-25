@@ -180,7 +180,7 @@ redu=plotAll(suva_expr,normFactor,regions[candRegions,],gene_pos,"SUVA_CNVs_with
 ![](https://github.com/diazlab/CONICS/blob/master/images/chr_1p_with_assignment.jpg)
 _Visualization of the GMM step with tumor/normal assignments. On the **top left**: Individual Gaussian density components in the mixture distribution, each scaled by the estimated probability of a cell being drawn from that component distribution. The model log likelihood and the chromosomal region are given on top**Top right**: Cells (dots) and their average expression z-score colored by their assigned class. **Bottom left**: Violin plot of the z-scored expression. **Bottom right**: Visualization of cells (dots) and their expression z-score. Color indicates the assigned class._
 
-By thresholding on the posterior probabilities we can next write a binary matrix for the tumor cells, where 1 indicates the presence of a CNV and 0 the absence. Based on the average expression in the normal cells, we know if an alteration is either a copy number gain or a loss. 
+By thresholding on the posterior probabilities we can next generate a binary matrix, where 1 indicates the presence of a CNV and 0 the absence. Based on the average expression in the normal cells, we know if an alteration is either a copy number gain or a loss. 
 
  ```
 bin_mat=binarizeMatrix(redu,normal,tumor,0.8)
@@ -216,14 +216,14 @@ plotAllChromosomes (suva_expr,normal,tumor,101,gene_pos,patients,"MGH36","MGH36"
 ```
 The approach shows clear differences in the normal/tumor ratio for chr1p/19q, 4, 7, and 12 in MGH36. These are the regions which the authors also identify as altered by copy number in their manuscript.  We identified the large regions altered by copy number even without the use of the information from exome-sequencing. If exome sequencing is available, we recommend to focus the analysis on regions predicted to be affected by copy number alterations, and check chromosomes without CNVs detected in exome-seq to serve as control regions.
 
-To obtain a matrix of corrected p-values for each cell and each CNV, we identify the component representing the cell population without CNVs for each region. Subsequently, we utilize the estimated parameters (mean and standard deviation) of this component to calculate a p-value for each of the tumor cells. 
+To obtain a matrix of corrected p-values for each cell and each CNV, we identify the component representing the cell population without CNVs for each region. Subsequently, we utilize the estimated parameters (mean and standard deviation) of this component to calculate a p-value for each of the tumor cells based on its z-scored expression with the _pnorm()_ function.
 
  ```
 r=generatePvalMat(suva_expr,regions[candRegions,],normFactor,normal,tumor,gene_pos,threshold=0.8)
 binr=ifelse(r>0.1,0,1)
 boxplot(r)
 ```
-The matrix r hold all adjusted p-values (Benjamini-Hochberg) for each cell and each CNV candidate region. The binarized matrix binr is a binarized version of r, where the presence of a CNV is thresholded on a adjusted p<0.1.
+The matrix r holds all adjusted p-values (Benjamini-Hochberg) for each cell and each CNV candidate region. The binarized matrix binr is a binarized version of r, where the presence of a CNV is thresholded on a adjusted p<0.1.
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/adj_p_distr.jpg)
 _Distribution of adjusted p-values for CNV presence in tumor cells for selected regions._
