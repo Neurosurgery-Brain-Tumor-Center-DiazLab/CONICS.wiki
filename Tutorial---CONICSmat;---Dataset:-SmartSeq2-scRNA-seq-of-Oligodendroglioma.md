@@ -223,7 +223,7 @@ r=generatePvalMat(suva_expr,regions[candRegions,],normFactor,normal,tumor,gene_p
 binr=ifelse(r>0.1,0,1)
 boxplot(r)
 ```
-The matrix r holds all adjusted p-values (Benjamini-Hochberg) for each cell and each CNV candidate region. The binarized matrix binr is a binarized version of r, where the presence of a CNV is thresholded on a adjusted p<0.1.
+The matrix r holds all adjusted p-values (Benjamini-Hochberg) for each cell and each CNV candidate region. The matrix binr is a binarized version of r, where the presence of a CNV is thresholded on an adjusted p-val<0.1.
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/adj_p_distr.jpg)
 _Distribution of adjusted p-values for CNV presence in tumor cells for selected regions._
