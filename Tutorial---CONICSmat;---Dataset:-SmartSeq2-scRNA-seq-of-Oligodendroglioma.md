@@ -210,7 +210,7 @@ detectBreakPoints (suva_expr,normal,tumor,windowsize=101,gene_pos=gene_pos,chr=1
 
 ```
 ![](https://github.com/diazlab/CONICS/blob/master/images/breakpoints.jpg)
-_Visualization of the smoothed ratio of expression from all tumor vs normal cells (y-axis) on indicated chromosomes. To obtain a smoothed expression we averaged the expression in the pooled normal and the pooled tumor cells in a sliding window of size 101 genes. Genes were ordered according to their chromosomal location. The numbers on the x-axis represent the window position on the sorted list of genes and do not reflect real genomic coordinates. The gene which is closest to the centromere of each chromosome is highlighted with a horizontal line, indicating the break point between p and q arm. _
+_Visualization of the smoothed ratio of expression from all tumor vs normal cells (y-axis) on indicated chromosomes. To obtain a smoothed expression we averaged the expression in the pooled normal and the pooled tumor cells in a sliding window of size 101 genes. Genes were ordered according to their chromosomal location. The numbers on the x-axis represent the window position on the sorted list of genes and do not reflect real genomic coordinates. The gene which is closest to the centromere of each chromosome is highlighted with a horizontal line, indicating the break point between p and q arm._
 
 This approach pools all expression in normal cells and compares their ratio to the pooled expression in tumor cells after smoothing the expression of genes in a sliding window of user-defined size (here 101). The ratios are median-centered prior to plotting, assuming that less than 50% of the genome are altered by CNVs. 
 
