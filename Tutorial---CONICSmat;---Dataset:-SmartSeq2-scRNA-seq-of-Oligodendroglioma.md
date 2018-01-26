@@ -18,7 +18,6 @@ And to install and load CONCICSmat
   ```
 install.packages("devtools")
 devtools::install_github("diazlab/CONICS/CONICSmat", dep = FALSE)
-library(CONICSmat)
   ```
 
 _Optional_: If the user wants to generate tSNE plots based on the transcriptomic data using CONICSmat:
@@ -39,6 +38,11 @@ As example, we will use a dataset containing 4,347 cells from 6 adult oligodendr
 
 > Tirosh, I., et al. (2016). Single-cell RNA-seq supports a developmental hierarchy in human oligodendroglioma
 > . Nature 539, 309–313 (10 November 2016). doi: doi:10.1038/nature20123
+
+First, we load the CONICSmat R package.
+  ```
+library(CONICSmat)
+  ```
 
 The expression matrix can be downloaded from the broad single cell portal [here](https://portals.broadinstitute.org/single_cell/study/oligodendroglioma-intra-tumor-heterogeneity).
 
