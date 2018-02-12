@@ -238,3 +238,13 @@ We observe that of the two oligodendroglioma hallmarks and putative founder even
  
 The binarized matrix can be used subsequently to generate a pylogenetic tree as described [here](https://github.com/diazlab/CONICS#-phylogenetic-tree-contruction).
 
+Last, we can generate a visualization of chromosomal alterations in each single cell across the genome for each patient. In the underlying function we compute the average expression in normal cells in a smoothing window (again, genes are sorted by genomic position). To reduce noise we filter for genes that are robustly measured in normal and tumor cells. In each cell, we center the expression ratio to this normal control by the mean, assuming that less than 50% of loci will be altered by copy number. 
+
+ ```
+plotChromosomeHeatmap(suva_expr,normal = normal, tumor= colnames(suva_expr)[which(patients=="MGH36")],windowsize = 121, chr=12, expThresh=0.2, thresh = 1)
+```
+
+![](https://github.com/diazlab/CONICS/blob/master/images/CONICS_chromosome_maps.jpg)
+_Visualization of chromosomal alterations in cells (rows) along the genome (columns). Colors indicate copy number gains (red) and losses (blue). Expression in each cell was smoothed in a sliding window along genes ordered by their chromosomal location. The average expression in non-malignant cells was used to normalize the expression data. Therefore, non-malignant cells, like the ones on the bottom of the figure for MGH36, show no alterations. Additionally, clones withing one tumor can be visually identified, for example cells harboring 1p/19q, chr4, chr7, chr12 alterations vs cells with just chr1p/19q, chr7 alterations in MGH36. _
+
+Here, the windowsize determines the size of the smoothing window, the chromosome indicates the chromosome used to sort the cells (for example to identify clones with or without CNVs on chr12),  expThresh determines the minimum average expression in control and tumor cells for a gene to be considered, and thresh is a visualization threshold. Centered ratios above this threshold will be set to threshold. 
