@@ -196,7 +196,7 @@ plotBinaryMat(bin_mat,patients,normal,tumor,patient="MGH97")
 ![](https://github.com/diazlab/CONICS/blob/master/images/MGH97.jpg)
 _Heatmap as described before, now only for cells of MGH97 and after transforming the posterior probabilities to 0 or 1. 1 indicates the presence (black), 0 the absence (grey)of a CNV. White indicates that the posterior probability for component 1 was 0.2<p<0.8 and the presence of a CNV could not be called but also not rejected._
 
-Plotting the thresholded matrix for patient MGH97 reveals three groups of cells: Cells without CNVs, one clone with 1p/19q loss, and one clone with 1p/19 loss, chr7 gain and chr4 loss. Interestingly, the exome-sequencing of the tumor DNA and matched blood controls validates the presence of copy number alterations on chromosomes 1p/19, chr4 and chr7 in MGH97 (compare [figure1](https://www.nature.com/articles/nature20123/figures/1) of Tirosh et al). This underlines the robustness of our approach. 
+Plotting the thresholded matrix for patient MGH97 reveals three groups of cells: Cells without CNVs, one clone with 1p/19q loss, and one clone with 1p/19 loss, chr7 gain and chr4 loss. Interestingly, the exome-sequencing of the tumor DNA and matched blood controls validates the presence of copy number alterations on chromosomes 1p/19, chr4 and chr7 in MGH97 (compare [figure1](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5465819/figure/F1/) of Tirosh et al). This underlines the robustness of our approach. 
 
 To visualize the breakpoints for each chromosome (and these visualizations can be used to re-generate the figure above with non a more defined set of regions, not just focused on chromosome arms) we can execute the detectBreakPoints function.
 
