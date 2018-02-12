@@ -12,6 +12,7 @@ install.packages("beanplot")
 install.packages("mixtools")
 install.packages("pheatmap")
 install.packages("zoo")
+install.packages("squash")
 source("https://bioconductor.org/biocLite.R")
 biocLite("biomaRt")
   ```
@@ -24,7 +25,6 @@ devtools::install_github("diazlab/CONICS/CONICSmat", dep = FALSE)
 _Optional_: If the user wants to generate tSNE plots based on the transcriptomic data using CONICSmat:
   ```
 install.packages("Rtsne")
-install.packages("squash")
 biocLite("scran")
   ```
 
