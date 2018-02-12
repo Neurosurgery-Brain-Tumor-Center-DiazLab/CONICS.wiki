@@ -51,19 +51,19 @@ The expression is provided as log2(CPM/10+1) in the file "OG_processed_data_port
 
 In a first step we load the expression matrix:
   ```
-> suva_expr = as.matrix(read.table("OG_processed_data_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
-> suva_expr [which(is.na(suva_expr ))]=0
+suva_expr = as.matrix(read.table("OG_processed_data_portal.txt",sep="\t",header=T,row.names=1,check.names=F))
+suva_expr [which(is.na(suva_expr ))]=0
 
   ```
 The matrix holds the expression of 23,686 genes in 4,347 cells. 
   ```
-> dim(suva_expr)
+dim(suva_expr)
 [1] 23686  4347
   ```
 Each row of is identified by a gene name in HUGO format, each column has a unique cell identifier (here shown for the first 5 genes and cells):
 
   ```
-> suva_expr[1:5,1:5]
+suva_expr[1:5,1:5]
          MGH36_P6_A12 MGH36_P6_H09 MGH53_P4_G04 MGH36_P10_G12 MGH53_P2_H12
 A1BG           0.0000        0.000       0.0000        0.0000      0.00000
 A1BG-AS1       0.0000        0.000       0.0000        0.0000      0.00000
@@ -74,8 +74,8 @@ A2M-AS1        0.0000        0.000       4.5347        0.0000      0.00000
 
 In addition, we would like to infer a vector that holds the information from which patient the cells were derived from:
  ```
-> patients=unlist(strsplit(colnames(suva_expr),"_",fixed=TRUE))[seq(1,(3*ncol(suva_expr))-1,3)]
-> unique(patients)
+patients=unlist(strsplit(colnames(suva_expr),"_",fixed=TRUE))[seq(1,(3*ncol(suva_expr))-1,3)]
+unique(patients)
 [1] "MGH36" "MGH53" "MGH54" "MGH60" "97"    "MGH97" "93"    "MGH93"
 
 ```
@@ -86,8 +86,8 @@ patients[which(patients=="97")]="MGH97"
 ``` 
 Finally, we can download a matrix containing the coordinates of the human chromosome arms [here](https://github.com/diazlab/CONICS/blob/master/chromosome_arm_positions_grch38.txt):
  ```
-> regions=read.table("chromosome_arm_positions_grch38.txt",sep="\t",row.names = 1,header = T)
-> head(regions,n=5)
+regions=read.table("chromosome_arm_positions_grch38.txt",sep="\t",row.names = 1,header = T)
+head(regions,n=5)
    Chrom     Start       End    Length
 1p     1         0 122026459 122026459
 1q     1 124932724 248956422 124023698
@@ -101,19 +101,19 @@ This matrix contains the chromosomal coordinates of all chromosome arms on autos
 
 The first step of data processing is to obtain the chromosomal positions of genes in the expression matrix.
  ```
-> gene_pos=getGenePositions(rownames(suva_expr))
+gene_pos=getGenePositions(rownames(suva_expr))
 ```
 Subsequently, we can filter uniformative genes. These are genes which are expressed in only very few cells (default >5 cells). 
  ```
-> suva_expr=filterMatrix(suva_expr,gene_pos[,"hgnc_symbol"],minCells=5)
+suva_expr=filterMatrix(suva_expr,gene_pos[,"hgnc_symbol"],minCells=5)
 ```
 Now, we calculate a normalization factor for each cell. Because the average gene expression in each cell depends on the number of expressed genes (the more genes expressed in one cell, the less reads are "available" per gene), the normalization factor centers the gene expression in each cell around the mean. 
  ```
-> normFactor=calcNormFactors(suva_expr)
+normFactor=calcNormFactors(suva_expr)
 ```
 The next step is to determine if the average gene expression any of the regions show a bimodal distribution across cells. First, the average expression in each cell is centered using the previously calculated normalization factor. Then, the z-score of the centered gene expression across all cells is calculated. Based on these z-scores, a Gaussian mixture model is calculated with the [mixtools](https://cran.r-project.org/web/packages/mixtools/index.html) package. Important: We only calculate results for regions harboring more than 100 expressed genes (as defined by the initial filtering step) to make sure the predictions are not influenced by a few deferentially expressed genes in a small region. 
  ```
-> l=plotAll(suva_expr,normFactor,regions,gene_pos,"SUVA_CNVs")
+l=plotAll(suva_expr,normFactor,regions,gene_pos,"SUVA_CNVs")
 ```
 The result are visualized in a pdf file as given by the last argument of the function. In addition a matrix with the Bayesian Information Criterion (BIC) and the adjusted likelihood ratio test (LRT) adjusted p-values for each region is written. In the pdf for each region four plots are being displayed, here as an example for chromosome 1p (deletion of 1p/19q is a hallmark of oligodendrogioma). 
 
@@ -128,7 +128,7 @@ We observe a unimodal distribution and the log likelihood of the two component g
 
 Now, we can visualize a heatmap of the posterior probabilities of cells for component2 of each region. Here, component2 is defined as the component with the larger mean. Therefore cells with a higher expression at that locus will appear in red, cells with a lower expression in blue. Posterior probabilities are given as a row-wise z-score.
  ```
-> hi=plotHistogram(l,suva_expr,clusters=2,zscoreThreshold=4,patients)
+hi=plotHistogram(l,suva_expr,clusters=2,zscoreThreshold=4,patients)
 ```
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_all.jpg) 
