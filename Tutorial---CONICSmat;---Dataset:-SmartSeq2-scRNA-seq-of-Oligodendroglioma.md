@@ -146,7 +146,7 @@ plotTsneGene(ts,suva_expr,c("MBP","CSF1R","ALDOC","OLIG1"))
 ![](https://github.com/diazlab/CONICS/blob/master/images/tsne_genes.jpg)
 _Tsne visualization of all cells from the Suva dataset utilizing the implementation in the [Rtsne](https://cran.r-project.org/web/packages/Rtsne/index.html) package. Cells are colored according to their expression of indicated marker genes (log2(CPM/10+1)._
 
-The tSNE plot suggests that there is a subset of normal Oligodendrocytes (MBP+ cells), a subset of microglia (CSF1R+), astrocyte-like tumor cells (ASCL1+) and oligodendroctye-like tumor cells (OLIG1+). But, OLIG1 and ASCL1 are also expressed in the MBP+ cluster, so another layer of information is needed to classify the cells into malignant and non-malignant.By crosslinking this marker-based classification with our GMM-based CNV predictions (here chromosome 1q as an example) via the same Tsne, we obtain the follwoing result:
+The tSNE plot suggests that there is a subset of normal Oligodendrocytes (MBP+ cells), a subset of microglia (CSF1R+), astrocyte-like tumor cells (ALDOC+) and oligodendroctye-like tumor cells (OLIG1+). But, OLIG1 and ASCL1 are also expressed in the MBP+ cluster, so another layer of information is needed to classify the cells into malignant and non-malignant.By crosslinking this marker-based classification with our GMM-based CNV predictions (here chromosome 1q as an example) via the same Tsne, we obtain the follwoing result:
 
  ```
 plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
