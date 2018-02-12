@@ -11,6 +11,7 @@ First we need to install the mandatory libraries:
 install.packages("beanplot")
 install.packages("mixtools")
 install.packages("pheatmap")
+install.packages("zoo")
 source("https://bioconductor.org/biocLite.R")
 biocLite("biomaRt")
   ```
