@@ -168,7 +168,7 @@ candRegions=rownames(lrbic)[which(lrbic[,"BIC difference"]>200 & lrbic[,"LRT adj
 
 For these regions we again generate a heatmap of posterior probabilities.
  ```
-> hi=plotHistogram(l[,candRegions],suva_expr,clusters=4,zscoreThreshold=4,patients)
+hi=plotHistogram(l[,candRegions],suva_expr,clusters=4,zscoreThreshold=4,patients)
 ```
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_filtered.jpg)
 _Heatmap as described before, filtered for a specific set of regions based on significance of the LRT and diffence in BIC._
