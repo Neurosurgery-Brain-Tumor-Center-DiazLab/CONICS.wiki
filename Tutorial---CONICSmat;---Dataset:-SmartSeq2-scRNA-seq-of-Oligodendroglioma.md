@@ -154,7 +154,7 @@ plotTsneProbabilities(ts,suva_expr,l[,"1p"],"Tsne Chr1p")
 ![](https://github.com/diazlab/CONICS/blob/master/images/tsne_chr1q.jpg)
 _Tsne plot as shown before, now colored by posterior probability for component 1 of the gaussian mixture model fit on average expression per cell from chromosome 1p._
 
-Strikingly, the two clusters of putative non-malignant cells are those cells which exhibit higher levels of expression from chromosome 1q, suggesting they do not have a loss of this chromosome arm. Notably, _CSF1R_ is encoded on chromosome 5q, _MBP _on chromosome 18q, so the expression of these genes is not directly affected by chr1 alterations.
+Strikingly, the two clusters of putative non-malignant cells are those cells which exhibit higher levels of expression from chromosome 1q, suggesting they do not have a loss of this chromosome arm. Notably, _CSF1R_ is encoded on chromosome 5q, _MBP_on chromosome 18q, so the expression of these genes is not directly affected by chr1 alterations.
 
 To obtain a final assignmant as malignant or non-malignant cells, we first filter uninformative, noisy regions based on the results of the likelihood ratio test and the BIC for each region. 
 
