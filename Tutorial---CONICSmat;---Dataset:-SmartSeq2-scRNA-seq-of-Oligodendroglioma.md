@@ -185,7 +185,7 @@ redu=plotAll(suva_expr,normFactor,regions[candRegions,],gene_pos,"SUVA_CNVs_with
 ```
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/chr_1p_with_assignment.jpg)
-_Visualization of the GMM step with tumor/normal assignments. On the **top left**: Individual Gaussian density components in the mixture distribution, each scaled by the estimated probability of a cell being drawn from that component distribution. The model log likelihood and the chromosomal region are given on top**Top right**: Cells (dots) and their average expression z-score colored by their assigned class. **Bottom left**: Violin plot of the z-scored expression. **Bottom right**: Visualization of cells (dots) and their expression z-score. Color indicates the assigned class._
+_Visualization of the GMM step with tumor/normal assignments. On the **top left**: Individual Gaussian density components in the mixture distribution, each scaled by the estimated probability of a cell being drawn from that component distribution. The model log likelihood and the chromosomal region are given on top**Top right**: Cells (dots) and their average expression z-score colored by their assigned class. **Bottom left**: BIC of a 1 component and two component mixture model. **Bottom right**: Visualization of cells (dots) and their expression z-score. Color indicates the assigned class._
 
 By thresholding on the posterior probabilities we can next generate a binary matrix, where 1 indicates the presence of a CNV and 0 the absence. Based on the average expression in the normal cells, we know if an alteration is either a copy number gain or a loss. 
 
