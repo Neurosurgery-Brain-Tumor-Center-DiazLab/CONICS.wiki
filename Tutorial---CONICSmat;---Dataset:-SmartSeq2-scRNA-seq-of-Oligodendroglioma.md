@@ -242,7 +242,7 @@ The binarized matrix can be used subsequently to generate a pylogenetic tree as 
 Last, we can generate a visualization of chromosomal alterations in each single cell across the genome for each patient. In the underlying function we compute the average expression in normal cells in a smoothing window (again, genes are sorted by genomic position). To reduce noise we filter for genes that are robustly measured in normal and tumor cells. In each cell, we center the expression ratio to this normal control by the mean, assuming that less than 50% of loci will be altered by copy number. 
 
  ```
-plotChromosomeHeatmap(suva_expr,normal = normal, tumor= colnames(suva_expr)[which(patients=="MGH36")],windowsize = 121, chr=12, expThresh=0.2, thresh = 1)
+plotChromosomeHeatmap(suva_expr,normal = normal, plotcells = colnames(suva_expr)[which(patients=="MGH36")], gene_pos = gene_pos, windowsize = 121, chr=c(1,4,12), expThresh=0.2, thresh = 1)
 ```
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/CONICS_chromosome_maps.jpg)
