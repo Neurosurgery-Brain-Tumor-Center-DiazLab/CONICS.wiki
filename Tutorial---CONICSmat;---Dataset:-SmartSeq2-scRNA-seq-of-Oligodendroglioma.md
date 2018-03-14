@@ -171,7 +171,7 @@ For these regions we again generate a heatmap of posterior probabilities.
 hi=plotHistogram(l[,candRegions],suva_expr,clusters=4,zscoreThreshold=4,patients)
 ```
 ![](https://github.com/diazlab/CONICS/blob/master/images/heatmap_filtered.jpg)
-_Heatmap as described before, filtered for a specific set of regions based on significance of the LRT and diffence in BIC._
+_Heatmap as described before, filtered for a specific set of regions based on significance of the LRT and diffence in BIC. The ID for each cluster is given in grey on the bottom right_
 
 Since these results support our previous assignments, we can now assign a label as malignant or non-malignant to each cell based on the clusters returned by the heatmap function. 
  ```
