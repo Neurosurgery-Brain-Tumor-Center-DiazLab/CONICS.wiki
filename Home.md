@@ -8,4 +8,6 @@ To infer the copy number status of each cell, CONICSmat fits a two component Gau
 
 It is important to note that CONICSmat can be run without a definitive normal control, so _single cell RNA-seq of paired non-malignant tissue is not needed_. The inferred CNV profiles can be used to triage malignant and non-malignant cells, an to subsequently infer mutational phylogenies of cancer cells.
 
+On the right side you find different tutorials on how to use CONICSmat. Depending on the availability of Exome-seq data, there is different approaches to analyze your data with CONICSmat.
+
 For questions regarding the usage of CONICSmat use the [issues](https://github.com/diazlab/CONICS/issues) section or email [Soren]([soeren.mueller@ucsf.edu]).
