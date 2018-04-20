@@ -1,6 +1,6 @@
 Due to the publication of a very exciting paper 
 [Developmental and oncogenic programs in H3K27M gliomas dissected by single-cell RNA-seq](http://science.sciencemag.org/content/sci/360/6386/331.full.pdf)
-I am adding a very short tutorial on how to access this dataset with CONICSmat. 
+I am adding a very short tutorial/code on how to access this dataset with CONICSmat. 
 
 The data is available online on the Broad single cell portal. 
 [Download page](https://portals.broadinstitute.org/single_cell/study/single-cell-analysis-in-pediatric-midline-gliomas-with-histone-h3k27m-mutation#study-download)
