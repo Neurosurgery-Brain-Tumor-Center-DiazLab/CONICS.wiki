@@ -6,7 +6,7 @@ The data is available online on the Broad single cell portal.
 [Download page](https://portals.broadinstitute.org/single_cell/study/single-cell-analysis-in-pediatric-midline-gliomas-with-histone-h3k27m-mutation#study-download)
 There is an expression table and a metadata file, indicating the cell type for each cell. 
 
-This code allows to run CONICsmat on each patient's cells. A more detailed tutorial will come soon. What's interesting: CONICSmat even picks up the chr13/1p deletion that's private to the subclone represented by only 7 cells.
+This code allows to run CONICsmat on each patient's cells. A more detailed tutorial will come soon. What's interesting: CONICSmat even picks up the subclone with chr13/1p deletion that's represented by only 7 cells.
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/BCH869.jpg)
 
