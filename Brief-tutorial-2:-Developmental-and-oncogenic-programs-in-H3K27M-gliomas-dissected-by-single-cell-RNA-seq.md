@@ -8,7 +8,7 @@ There is an expression table and a metadata file, indicating the cell type for e
 
 This code allows to run CONICsmat on each patient's cells. A more detailed tutorial will come soon. 
 
-`a=as.matrix(read.table("K27Mproject.RSEM.vh20170621.txt",sep="\t",header=T,row.names=1,check.names = F))
+``a=as.matrix(read.table("K27Mproject.RSEM.vh20170621.txt",sep="\t",header=T,row.names=1,check.names = F))
 a=log2(a/10+1)
 meta=read.table("PortalK27M_Metadata.vh20180223.txt",header=T,row.names=1,check.names = F)
 meta=meta[colnames(a),]
@@ -34,4 +34,4 @@ png(paste(patient,".png",sep=""))
 plotChromosomeHeatmap(mat[,colnames(mat)[c(normal,tumor)]],normal = normal,plotcells = 1:ncol(mat), gene_pos = gene_pos,windowsize = 121,thresh = 0.8,expThresh = 0.2)
 abline(h=length(normal),lwd=0.5)
 abline(h=length(normal)+which(l[tumor,"7"]<0.8)[1],lwd=0.5)
-dev.off()`
+dev.off()``
