@@ -8,30 +8,30 @@ There is an expression table and a metadata file, indicating the cell type for e
 
 This code allows to run CONICsmat on each patient's cells. A more detailed tutorial will come soon. 
 
-`a=as.matrix(read.table("K27Mproject.RSEM.vh20170621.txt",sep="\t",header=T,row.names=1,check.names = F))`
-`a=log2(a/10+1)`
-`meta=read.table("PortalK27M_Metadata.vh20180223.txt",header=T,row.names=1,check.names = F)`
-`meta=meta[colnames(a),]`
-`unique(meta[,"Type"])`
+`a=as.matrix(read.table("K27Mproject.RSEM.vh20170621.txt",sep="\t",header=T,row.names=1,check.names = F))
+a=log2(a/10+1)
+meta=read.table("PortalK27M_Metadata.vh20180223.txt",header=T,row.names=1,check.names = F)
+meta=meta[colnames(a),]
+unique(meta[,"Type"])
 
-`patient="BCH869"`
-`patients=unlist(strsplit(colnames(a),"-",fixed=TRUE))[seq(1,(3*ncol(a))-1,3)]`
-`mat=a[,which(meta[,"Type"]=="Malignant" & patients==patient)]`
-`n=a[,which(meta[,"Type"]=="Immune_cell" | meta[,"Type"]=="Oligodendrocyte")]`
-`mat=cbind(n,mat)`
+patient="BCH869"
+patients=unlist(strsplit(colnames(a),"-",fixed=TRUE))[seq(1,(3*ncol(a))-1,3)]
+mat=a[,which(meta[,"Type"]=="Malignant" & patients==patient)]
+n=a[,which(meta[,"Type"]=="Immune_cell" | meta[,"Type"]=="Oligodendrocyte")]
+mat=cbind(n,mat)
 
-`normal=1:ncol(n)`
-`tumor=(ncol(n)+1):ncol(mat)`
+normal=1:ncol(n)
+tumor=(ncol(n)+1):ncol(mat)
 
-`regions=read.table("chromosome_full_positions_grch38.txt",sep="\t",row.names = 1,header = T)`
-`gene_pos=getGenePositions(rownames(mat))`
-`mat=filterMatrix(mat,gene_pos[,"hgnc_symbol"],minCells=10)`
-`normFactor=calcNormFactors(mat)`
-`l=plotAll(mat,normFactor,regions,gene_pos,"Pediatric_CNVs",normal=normal,tumor=tumor)`
+regions=read.table("/Users/soere/Documents/Rscripts/chromosome_full_positions_grch38.txt",sep="\t",row.names = 1,header = T)
+gene_pos=getGenePositions(rownames(mat))
+mat=filterMatrix(mat,gene_pos[,"hgnc_symbol"],minCells=10)
+normFactor=calcNormFactors(mat)
+l=plotAll(mat,normFactor,regions,gene_pos,"Pediatric_CNVs",normal=normal,tumor=tumor)
 
-`tumor=tumor[order(l[tumor,"7"],decreasing = T)]`
-`png(paste(patient,".png",sep=""))`
-`plotChromosomeHeatmap(mat[,colnames(mat)[c(normal,tumor)]],normal = normal,plotcells = 1:ncol(mat), gene_pos = gene_pos,windowsize = 121,thresh = 0.8,expThresh = 0.2)`
-`abline(h=length(normal),lwd=0.5)`
-`abline(h=length(normal)+which(l[tumor,"7"]<0.8)[1],lwd=0.5)`
-`dev.off()`
+tumor=tumor[order(l[tumor,"7"],decreasing = T)]
+png(paste(patient,".png",sep=""))
+plotChromosomeHeatmap(mat[,colnames(mat)[c(normal,tumor)]],normal = normal,plotcells = 1:ncol(mat), gene_pos = gene_pos,windowsize = 121,thresh = 0.8,expThresh = 0.2)
+abline(h=length(normal),lwd=0.5)
+abline(h=length(normal)+which(l[tumor,"7"]<0.8)[1],lwd=0.5)
+dev.off()`
