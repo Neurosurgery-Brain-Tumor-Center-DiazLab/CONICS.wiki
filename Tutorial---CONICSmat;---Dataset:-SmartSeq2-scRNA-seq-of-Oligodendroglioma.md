@@ -243,8 +243,8 @@ Last, we can generate a visualization of chromosomal alterations in each single 
 
  ```
 par(mfrow=c(1,1))
-plotChromosomeHeatmap(suva_expr,normal = normal, plotcells = colnames(suva_expr)[which(patients=="MGH36")], gene_pos = gene_pos, windowsize = 121, chr=c(4,12), expThresh=0.2, thresh = 1)
-plotChromosomeHeatmap(suva_expr,normal = normal, plotcells = colnames(suva_expr)[which(patients=="MGH97")] ,gene_pos = gene_pos,chr=c(4,11),windowsize = 121, expThresh=0.2, thresh = 1)
+plotChromosomeHeatmap(suva_expr,normal = normal, plotcells = colnames(suva_expr)[which(patients=="MGH36")], gene_pos = gene_pos, windowsize = 121, chr=T, expThresh=0.2, thresh = 1)
+plotChromosomeHeatmap(suva_expr,normal = normal, plotcells = colnames(suva_expr)[which(patients=="MGH97")] ,gene_pos = gene_pos,chr=T,windowsize = 121, expThresh=0.2, thresh = 1)
 ```
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/CONICS_chromosome_maps.jpg)
