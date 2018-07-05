@@ -10,6 +10,8 @@ This code (below the figure) allows to run CONICsmat on each patient's cells. A 
 
 ![](https://github.com/diazlab/CONICS/blob/master/images/BCH869.jpg)
 
+![](https://github.com/diazlab/CONICS/blob/master/images/BCH869.png)
+
   ```
 a=as.matrix(read.table("K27Mproject.RSEM.vh20170621.txt",sep="\t",header=T,row.names=1,check.names = F))
 a=log2(a/10+1)
