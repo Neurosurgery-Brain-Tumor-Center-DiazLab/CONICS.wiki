@@ -28,7 +28,7 @@ mat=cbind(n,mat)
 normal=1:ncol(n)
 tumor=(ncol(n)+1):ncol(mat)
 
-regions=read.table("/Users/soere/Documents/Rscripts/chromosome_full_positions_grch38.txt",sep="\t",row.names = 1,header = T)
+regions=read.table("chromosome_full_positions_grch38.txt",sep="\t",row.names = 1,header = T)
 gene_pos=getGenePositions(rownames(mat))
 mat=filterMatrix(mat,gene_pos[,"hgnc_symbol"],minCells=10)
 normFactor=calcNormFactors(mat)
