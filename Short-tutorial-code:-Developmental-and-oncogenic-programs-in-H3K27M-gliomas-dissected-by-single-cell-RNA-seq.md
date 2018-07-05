@@ -32,11 +32,8 @@ mat=filterMatrix(mat,gene_pos[,"hgnc_symbol"],minCells=10)
 normFactor=calcNormFactors(mat)
 l=plotAll(mat,normFactor,regions,gene_pos,paste(patient,"_CNVs",sep=""),normal=normal,tumor=tumor)
 
-tumor=tumor[order(l[tumor,"7"],decreasing = T)]
-png(paste(patient,".png",sep=""))
-plotChromosomeHeatmap(mat[,colnames(mat)[c(normal,tumor)]],normal = normal,plotcells = 1:ncol(mat), gene_pos = gene_pos,windowsize = 121,thresh = 0.8,expThresh = 0.2)
-abline(h=length(normal),lwd=0.5)
-abline(h=length(normal)+which(l[tumor,"7"]<0.8)[1],lwd=0.5)
+png(paste(patient,".png",sep=""),width = 1000,height = 600)
+plotChromosomeHeatmap(mat[,colnames(mat)[c(normal,tumor)]],normal = normal,plotcells = 1:ncol(mat), gene_pos = gene_pos,windowsize = 101,thresh = 0.8,expThresh = 0.2,chr=T)
 dev.off()
   ```
 
