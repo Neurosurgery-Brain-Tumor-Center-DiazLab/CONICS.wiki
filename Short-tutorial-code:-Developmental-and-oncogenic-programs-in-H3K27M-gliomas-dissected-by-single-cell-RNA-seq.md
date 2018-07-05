@@ -5,6 +5,7 @@ I am adding a very short tutorial/code on how to access this dataset with CONICS
 The data is available online on the Broad single cell portal. 
 [Download page](https://portals.broadinstitute.org/single_cell/study/single-cell-analysis-in-pediatric-midline-gliomas-with-histone-h3k27m-mutation#study-download)
 There is an expression table and a metadata file, indicating the cell type for each cell. 
+In addition, you need the genomic position file available [here](https://github.com/diazlab/CONICS/blob/master/chromosome_full_positions_grch38.txt)
 
 This code (below the figure) allows to run CONICsmat on each patient's cells. A more detailed tutorial will come soon. What's interesting: CONICSmat even picks up the subclone with chr13/1p deletion that's represented by less than 1% of cells in BCH869.
 
