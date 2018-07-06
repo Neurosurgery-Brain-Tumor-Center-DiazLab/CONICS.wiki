@@ -36,7 +36,7 @@ normFactor=calcNormFactors(mat)
 l=plotAll(mat,normFactor,regions,gene_pos,paste(patient,"_CNVs",sep=""),normal=normal,tumor=tumor)
 
 png(paste(patient,".png",sep=""),width = 1000,height = 600)
-plotChromosomeHeatmap(mat[,colnames(mat)[c(normal,tumor)]],normal = normal,plotcells = 1:ncol(mat), gene_pos = gene_pos,windowsize = 101,thresh = 0.8,expThresh = 0.2,chr=T)
+plotChromosomeHeatmap(mat[,colnames(mat)[c(normal,tumor)]],normal = normal,plotcells = 1:ncol(mat), gene_pos = gene_pos,windowsize = 101,thresh = 0.8,expThresh = 0.2,chr=T,colo=c(rep("blue",length(normal)),rep("red",length(tumor))))
 dev.off()
   ```
 
