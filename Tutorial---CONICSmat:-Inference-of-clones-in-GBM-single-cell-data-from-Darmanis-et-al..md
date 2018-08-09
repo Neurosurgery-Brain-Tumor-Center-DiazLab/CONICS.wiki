@@ -4,6 +4,7 @@ The count data is available from [here](http://storage.googleapis.com/gbmseqrawd
 
 Please make sure you set your R working directory to the file pathe where the unzipped tables are located. Next, we can read the data and transform it to log2(CPM/10+1). 
 
+  ```
 `library(CONICSmat)
 library(Matrix)
 
@@ -13,4 +14,4 @@ a=log2(a/10+1)
 b=read.table("GBM_metadata.csv",header=T, row.names=1,sep=" ",check.names=F)
 b=b[colnames(a),]
 tsne=read.table("GBM_TSNE.csv",header=T,row.names = 1,check.names = F)
-`
+  ```
