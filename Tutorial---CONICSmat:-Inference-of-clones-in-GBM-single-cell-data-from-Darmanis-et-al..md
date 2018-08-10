@@ -43,8 +43,9 @@ gene_pos=getGenePositions(rownames(a))
 a=filterMatrix(a,gene_pos[,"hgnc_symbol"],minCells=5)
 normFactor=calcNormFactors(a)
 l=plotAll(a,normFactor,regions,gene_pos,paste("Darmanis","_CNVs",sep=""),repetitions = 10,postProb = 0.75,normal = normal, tumor = tumor)
-r=plotChrEnichment(a,7,normFactor,gene_pos,groups1 = normal, groups2 = tumor,repetitions = 200,postProb = 0.75)
 
+par(mfrow=c(1,2))
+r=plotChrEnichment(a,7,normFactor,gene_pos,groups1 = normal, groups2 = tumor,repetitions = 200,postProb = 0.75)
 colo=ifelse(l[,"7"]>0.8 | l[,"10"]<0.2,"red","black")
 plot(tsne[,1],tsne[,2],col=colo,pch=16)
 ```
