@@ -88,3 +88,34 @@ plotChromosomeHeatmap(a[,c(normal,tumor)],normal = 1:length(normal),plotcells = 
 abline(h=length(normal),lty=16)
 dev.off()
 ```
+[IMG]
+
+We see that cells mostly cluster by patient and that there seems to be multiple clones present most tumors (see tumor ID visualized by color in the 1st vertical bar on the right, the location [core=red, periphery=green in the second column]). Many chromosomes are lost/gained only in a subset of cells. 
+
+To figure out if there is an enrichment for specific subclones in the migrating front we focus first on the tumor of patient BT_S2. 
+
+```
+patient="BT_S2"
+bts2=intersect(tumor,which(patients==patient))
+```
+Now, for a good visualization of clones, let's use the posterior probabilities of the mixture model in regions altered by copy number in this patient to order the tumor cells by clones:
+
+```
+candRegions=c(4,7,10,12,13,17,22)
+bin_mat=binarizeMatrix(l[,candRegions],normal,tumor,0.5)
+gtm=apply(bin_mat[tumor2,], 1, paste, collapse=",")
+```
+The resulting matrix holds a genotype for each cell, indicating the presence/absence of each of the CNVs. We can now summarize the matrix and use that summary to order the cells by the number of mutations they hold: 
+
+```
+geno=sort(table(apply(bin_mat[bts2,], 1, paste, collapse=",")),decreasing = T)
+geno
+geno_sort=geno[sort(names(geno[which(geno>15)]))]
+length(geno)
+```
+We see that we have 8 genotypes present that are represented by more than 15 individual cells. Let's order the tumor cells by the number of mutations in these cells. 
+
+```
+tumor3=tumor2[c(which(gtm==names(geno_sort)[8]),which(gtm==names(geno_sort)[7]),which(gtm==names(geno_sort)[6]),which(gtm==names(geno_sort)[5]),which(gtm==names(geno_sort)[4]),which(gtm==names(geno_sort)[3]),which(gtm==names(geno_sort)[2]),which(gtm==names(geno_sort)[1]))]
+```
+
