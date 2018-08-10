@@ -93,7 +93,7 @@ plotChromosomeHeatmap(a[,c(normal,tumor)],normal = 1:length(normal),plotcells = 
 abline(h=length(normal),lty=16)
 dev.off()
 ```
-[IMG]
+![](https://github.com/diazlab/CONICS/blob/master/images/Darmanis.png)
 
 We see that cells mostly cluster by patient and that there seems to be multiple clones present most tumors (see tumor ID visualized by color in the 1st vertical bar on the right, the location [core=red, periphery=green in the second column]). Many chromosomes are lost/gained only in a subset of cells. 
 
