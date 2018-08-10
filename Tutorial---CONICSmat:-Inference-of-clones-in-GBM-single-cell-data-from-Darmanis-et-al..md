@@ -33,7 +33,7 @@ Let's visualize which cells are putative tumor (red) and which are normal cells 
 colo=rep("black",ncol(a));colo[tumor]="red"
 plot(tsne[,1],tsne[,2],col=colo,pch=16)
 ```
-[IMG]
+![](https://github.com/diazlab/CONICS/blob/master/images/tsne_darmanis.png)
 
 Next, we will uses CONICSmat to predict the presence/absence of CNVs affecting whole chromosomes (find chromosomal position file [here](https://github.com/diazlab/CONICS/blob/master/chromosome_full_positions_grch38.txt)): 
 
@@ -50,7 +50,7 @@ par(mfrow=c(1,1))
 colo=ifelse(l[,"7"]>0.8 | l[,"10"]<0.2,"red","black")
 plot(tsne[,1],tsne[,2],col=colo,pch=16)
 ```
-[IMG]
+![](https://github.com/diazlab/CONICS/blob/master/images/chr7_darmanis.png)
 
 Based on the CNV prediction, almost all putative tumor cells have gain of chr7 and/or loss of chr10, hallmark and founder events of GBM. Let's only focus on cells predicted by the authors as tumor cells and having one of the alterations:
 
