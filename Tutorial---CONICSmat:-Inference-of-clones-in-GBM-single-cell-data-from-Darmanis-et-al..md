@@ -1,5 +1,8 @@
 In this tutorial we will analyze the single cell RNA-seq data of 4 primary glioblastoma (GBM) patients presented in [this ](https://www.cell.com/cell-reports/abstract/S2211-1247(17)31462-6) paper. We will go beyond the analysis of the authors in the paper and show that it is actually specific genetic clones that are found in the migration front of certain tumors.
 
+![](https://github.com/diazlab/CONICS/blob/master/images/BT_S2genotypes_awesome_marked.jpg)
+
+
 The count data is available from [here](http://storage.googleapis.com/gbmseqrawdata/rawData.zip). Once the data is unzipped it contains multiple files, of which we will used the normalized counts file, the tsne coordinates and the metadata file. 
 
 Please make sure you set your R working directory to the file pathe where the unzipped tables are located. Next, we can read the data and transform it to log2(CPM/10+1). 
