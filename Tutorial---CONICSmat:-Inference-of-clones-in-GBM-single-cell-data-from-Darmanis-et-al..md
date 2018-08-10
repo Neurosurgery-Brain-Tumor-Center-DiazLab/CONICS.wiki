@@ -137,4 +137,37 @@ dev.off()
 
 Interestingly, we see a clear enrichment of cells from the migrating front in clone 5 (counted from top) characterized by alterations: chr7+ chr10- chr13- chr22- but not any other alterations. This suggests that GBM cells in this tumor started to migrate relatively "early" (when they had not acquired the 4 other CNV events found in "older" clones) and that acquiring the chr13 loss might be an important event in the initiation of tumor cell migration. 
 
-We will look into the other patients soon and update the tutorial accordingly.
+Conversely, looking into the second tumor for which the authors were able to isolate tumor cells from the migration front, BT_S4, the clones found in the migration front have a CNV (chr6 loss) not found in cells from the primary tumor (this might be due to undersampling). 
+
+```
+tumor1=which(tsne[,1]>(-15) & tsne[,2]<(-15) & tsne[,1]<(38))
+tumor2=which(tsne[,1]>(40) & tsne[,2]>(-40) & tsne[,2]<(-0))
+tumor=c(tumor1,tumor2)
+normal=setdiff(1:ncol(a),tumor)
+
+length(tumor)
+tumor=intersect(tumor,which(l[,"7"]>0.8 | l[,"10"]<0.2))
+length(tumor)
+
+length(normal)
+normal=intersect(normal,which(l[,"7"]<0.2 & l[,"10"]>0.8))
+length(normal)
+mg=intersect(normal,which(tsne[,2]>(-7) & tsne[,1]<(46) & tsne[,1]>(-35)))
+opc=intersect(normal,which(tsne[,2]>(38) & tsne[,1]<(-38)))
+oligo=intersect(normal,which(tsne[,1]<(-64)))
+astro=intersect(normal,which(tsne[,2]<(-35) & tsne[,1]<(-21)))
+endo=intersect(normal,which(tsne[,2]<(-40) & tsne[,1]>(40)))
+normal=c(sample(astro,30),sample(endo,30),sample(oligo,30),sample(opc,30),sample(mg,30))
+
+patient="BT_S4"
+bts2=intersect(tumor,which(patients==patient))
+
+rcol=string.to.colors(loc)[c(normal,bts2)]
+png(paste(patient,"clusterplot.png",sep=""),width = 1000,height = 600)
+plotChromosomeHeatmap(a[,c(normal,bts2)],normal = 1:length(normal),plotcells = 1:(length(normal)+length(bts2)),chr=T, gene_pos = gene_pos,windowsize = 151,thresh = 1,expThresh = 0.2,colo = rcol)
+abline(h=length(normal),lty=3)
+dev.off()
+```
+![](https://github.com/diazlab/CONICS/blob/master/images/BT_S4clusterplot.png)
+
+The fact that in both cases clones are enriched in the migration front suggests that these may have a selective advantage through their altered genomes that allows them to obtain increased migratory potential. 
