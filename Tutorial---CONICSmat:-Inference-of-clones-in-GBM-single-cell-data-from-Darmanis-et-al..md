@@ -129,6 +129,8 @@ abline(h=length(normal),lty=3)
 for(i in 0:8){abline(h=(length(normal)+sum(geno_sort[(8-i):8])),col="black")}
 dev.off()
 ```
-
 [IMG]
 
+Interestingly, we see a clear enrichment of cells from the migrating front in clone 5 (counted from top) characterized by alterations: chr7+ chr10- chr13- chr22- but not any other alterations. This suggests that GBM cells in this tumor started to migrate relatively "early" (when they had not acquired the 4 other CNV events found in "older" clones) and that acquiring the chr13 loss might be an important event in the initiation of tumor cell migration. 
+
+We will look into the other patients soon and update the tutorial accordingly.
