@@ -71,6 +71,20 @@ astro=intersect(normal,which(tsne[,2]<(-35) & tsne[,1]<(-21)))
 endo=intersect(normal,which(tsne[,2]<(-40) & tsne[,1]>(40)))
 normal=c(sample(astro,30),sample(endo,30),sample(oligo,30),sample(opc,30),sample(mg,30))
 ```
+In addition, let's get the patient IDs and the location where the sample was obtained from from the metadata table:
 
+```
+patients=b[,"Sample.name"]
+loc=b[,"Location"]
+```
 
+Now, we can have a first peak at how the data looks like by plotting the tumor cell expression averaged over 151 genes after normalizing to the average expression in the normal reference cells:
 
+```
+pcol=string.to.colors(patients)[c(normal,tumor)]
+rcol=string.to.colors(loc)[c(normal,tumor)]
+png(paste("Darmanis_regions",".png",sep=""),width = 1000,height = 600)
+plotChromosomeHeatmap(a[,c(normal,tumor)],normal = 1:length(normal),plotcells = 1:(length(normal)+length(tumor)),chr=T, gene_pos = gene_pos,windowsize = 151,thresh = 1.2,expThresh = 0.2,colo = pcol,colo2 = rcol)
+abline(h=length(normal),lty=16)
+dev.off()
+```
