@@ -4,8 +4,8 @@ The count data is available from [here](http://storage.googleapis.com/gbmseqrawd
 
 Please make sure you set your R working directory to the file pathe where the unzipped tables are located. Next, we can read the data and transform it to log2(CPM/10+1). 
 
-  ```
-`library(CONICSmat)
+```
+library(CONICSmat)
 library(Matrix)
 
 a=Matrix(as.matrix(read.table("GBM_normalized_gene_counts.csv",sep=" ",header=T,row.names=1,check.names=F)),sparse=T)
@@ -14,4 +14,63 @@ a=log2(a/10+1)
 b=read.table("GBM_metadata.csv",header=T, row.names=1,sep=" ",check.names=F)
 b=b[colnames(a),]
 tsne=read.table("GBM_TSNE.csv",header=T,row.names = 1,check.names = F)
-  ```
+```
+
+Now that we've read the data we can assign which cells are neoplastic and non-neoplastic based on the identification of the authors. The labels are not directly given in the metadata file, but can be inferred by the tsne coordinates (compare to the manuscript or the [gbmseq.org](http;//gbmseq.org) website). 
+
+```
+tumor1=which(tsne[,1]>(-15) & tsne[,2]<(-15) & tsne[,1]<(38))
+tumor2=which(tsne[,1]>(40) & tsne[,2]>(-40) & tsne[,2]<(-0))
+tumor=c(tumor1,tumor2)
+normal=setdiff(1:ncol(a),tumor)
+```
+Let's visualize which cells are putative tumor (red) and which are normal cells (black):
+
+```
+colo=rep("black",ncol(a));colo[tumor]="red"
+plot(tsne[,1],tsne[,2],col=colo,pch=16)
+```
+[IMG]
+
+Next, we will uses CONICSmat to predict the presence/absence of CNVs affecting whole chromosomes (find chromosomal position file [here](https://github.com/diazlab/CONICS/blob/master/chromosome_full_positions_grch38.txt)): 
+
+```
+regions=read.table("chromosome_full_positions_grch38.txt",sep="\t",row.names = 1,header = T)
+gene_pos=getGenePositions(rownames(a))
+a=filterMatrix(a,gene_pos[,"hgnc_symbol"],minCells=5)
+normFactor=calcNormFactors(a)
+l=plotAll(a,normFactor,regions,gene_pos,paste("Darmanis","_CNVs",sep=""),repetitions = 10,postProb = 0.75,normal = normal, tumor = tumor)
+r=plotChrEnichment(a,7,normFactor,gene_pos,groups1 = normal, groups2 = tumor,repetitions = 200,postProb = 0.75)
+
+colo=ifelse(l[,"7"]>0.8 | l[,"10"]<0.2,"red","black")
+plot(tsne[,1],tsne[,2],col=colo,pch=16)
+```
+[IMG]
+
+Based on the CNV prediction, almost all putative tumor cells have gain of chr7 and/or loss of chr10, hallmark and founder events of GBM. Let's only focus on cells predicted by the authors as tumor cells and having one of the alterations:
+
+```
+length(tumor)
+tumor=intersect(tumor,which(l[,"7"]>0.8 | l[,"10"]<0.2))
+length(tumor)
+```
+And the same for normal cells (exclude those which might have alterations):
+
+```
+length(normal)
+normal=intersect(normal,which(l[,"7"]<0.2 & l[,"10"]>0.8))
+length(normal)
+```
+Now that we've cleaned the dataset, let's generate a good "normal" brain reference by sampling the same amount of cells from all non-malignant brain cells (otherwise the majority of reference cells would be microglia):
+
+```
+mg=intersect(normal,which(tsne[,2]>(-7) & tsne[,1]<(46) & tsne[,1]>(-35)))
+opc=intersect(normal,which(tsne[,2]>(38) & tsne[,1]<(-38)))
+oligo=intersect(normal,which(tsne[,1]<(-64)))
+astro=intersect(normal,which(tsne[,2]<(-35) & tsne[,1]<(-21)))
+endo=intersect(normal,which(tsne[,2]<(-40) & tsne[,1]>(40)))
+normal=c(sample(astro,30),sample(endo,30),sample(oligo,30),sample(opc,30),sample(mg,30))
+```
+
+
+
