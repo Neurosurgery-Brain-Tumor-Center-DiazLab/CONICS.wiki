@@ -116,6 +116,19 @@ length(geno)
 We see that we have 8 genotypes present that are represented by more than 15 individual cells. Let's order the tumor cells by the number of mutations in these cells. 
 
 ```
-tumor3=tumor2[c(which(gtm==names(geno_sort)[8]),which(gtm==names(geno_sort)[7]),which(gtm==names(geno_sort)[6]),which(gtm==names(geno_sort)[5]),which(gtm==names(geno_sort)[4]),which(gtm==names(geno_sort)[3]),which(gtm==names(geno_sort)[2]),which(gtm==names(geno_sort)[1]))]
+tumor3=bts2[c(which(gtm==names(geno_sort)[8]),which(gtm==names(geno_sort)[7]),which(gtm==names(geno_sort)[6]),which(gtm==names(geno_sort)[5]),which(gtm==names(geno_sort)[4]),which(gtm==names(geno_sort)[3]),which(gtm==names(geno_sort)[2]),which(gtm==names(geno_sort)[1]))]
 ```
+Last, we can plot these and see the individual clones present in this tumor: 
+
+```
+pcol=string.to.colors(patients)[c(normal,tumor3)]
+rcol=string.to.colors(loc)[c(normal,tumor3)]
+png(paste(patient,"genotypes.png",sep=""),width = 1000,height = 600)
+plotChromosomeHeatmap(a[,c(normal,tumor3)],normal = 1:length(normal),plotcells = 1:(length(normal)+length(tumor3)),chr=F, gene_pos = gene_pos,windowsize = 151,thresh = 1,expThresh = 0.2,colo = pcol,colo2 = rcol)
+abline(h=length(normal),lty=3)
+for(i in 0:8){abline(h=(length(normal)+sum(geno_sort[(8-i):8])),col="black")}
+dev.off()
+```
+
+[IMG]
 
