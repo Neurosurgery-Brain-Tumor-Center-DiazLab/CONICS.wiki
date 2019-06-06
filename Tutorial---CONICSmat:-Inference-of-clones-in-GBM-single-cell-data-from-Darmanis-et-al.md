@@ -107,7 +107,7 @@ Now, for a good visualization of clones, let's use the posterior probabilities o
 ```
 candRegions=c(4,7,10,12,13,17,22)
 bin_mat=binarizeMatrix(l[,candRegions],normal,tumor,0.5)
-gtm=apply(bin_mat[tumor2,], 1, paste, collapse=",")
+gtm=apply(bin_mat[bts2,], 1, paste, collapse=",")
 ```
 The resulting matrix holds a genotype for each cell, indicating the presence/absence of each of the CNVs. We can now summarize the matrix and use that summary to order the cells by the number of mutations they hold: 
 
