@@ -25,7 +25,9 @@ devtools::install_github("diazlab/CONICS/CONICSmat", dep = FALSE)
 _Optional_: If the user wants to generate tSNE plots based on the transcriptomic data using CONICSmat:
   ```
 install.packages("Rtsne")
-biocLite("scran")
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install("scran")
   ```
 
 ### Sample dataset: Download & format
